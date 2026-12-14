@@ -1,0 +1,2709 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unidad 5 · Geometría Analítica — 1.º de Bachillerato (Matemáticas I)</title>
+<style>
+:root{
+  --bg:#f6f8fb;--card:#ffffff;--border:#e2e8f0;--text:#1e293b;--muted:#475569;
+  --navy:#0f172a;--indigo:#1d4ed8;--indigo-soft:#eff6ff;
+  --emerald:#047857;--emerald-soft:#ecfdf5;
+  --amber:#b45309;--amber-soft:#fffbeb;
+  --rose:#be123c;--rose-soft:#fff1f2;
+  --purple:#6d28d9;
+  --r:12px;--rs:8px;--sh:0 2px 10px rgba(15,23,42,.06);
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --math:'Cambria Math','STIX Two Math',Georgia,'Times New Roman',serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.6;font-size:15px}
+
+/* Modo Pizarra Digital */
+body.board-mode{font-size:18px}
+body.board-mode .sidebar{display:none}
+body.board-mode .main{max-width:1360px;padding:18px 28px 60px}
+.board-exit{display:none;position:fixed;bottom:18px;right:18px;z-index:90;background:var(--navy);color:#fff;border:2px solid #fff;border-radius:999px;padding:10px 18px;font-weight:700;font-size:.9rem;cursor:pointer;box-shadow:0 6px 20px rgba(15,23,42,.35)}
+body.board-mode .board-exit{display:inline-flex;align-items:center;gap:6px}
+
+/* Tipografía matemática nativa CSS */
+.m{font-family:var(--math);font-size:1.06em;white-space:nowrap}
+.mb{font-family:var(--math);font-size:1.07em;background:#f8fafc;border:1px solid var(--border);border-radius:var(--rs);padding:8px 12px;margin:7px 0;text-align:center;overflow-x:auto;line-height:1.85}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.12;font-size:.93em}
+.frac .num{padding:0 4px 2px;border-bottom:1.5px solid currentColor;text-align:center}
+.frac .den{padding:2px 4px 0;text-align:center}
+.vec{position:relative;display:inline-block;padding-top:.34em;margin:0 1px;line-height:1}
+.vec::before{content:"→";position:absolute;top:-.22em;left:50%;transform:translateX(-50%);font-size:.72em;font-weight:700;line-height:1;pointer-events:none}
+.sqrt{display:inline-flex;align-items:baseline;margin:0 2px}
+.sqrt::before{content:"√";font-size:1.08em;margin-right:1px}
+.sqrt .rad{border-top:1.5px solid currentColor;padding:0 3px 0 2px;line-height:1.22}
+.sys{display:inline-flex;flex-direction:column;vertical-align:middle;border-left:2.5px solid var(--indigo);border-radius:6px 0 0 6px;padding:2px 6px 2px 9px;margin:2px 5px;text-align:left;line-height:1.45}
+.abs{display:inline-block;padding:0 3px;border-left:1.5px solid currentColor;border-right:1.5px solid currentColor;margin:0 2px;line-height:1.15}
+
+/* Layout y barra lateral fija 265px */
+.mobile-bar{display:none;position:sticky;top:0;z-index:70;background:var(--navy);color:#fff;padding:10px 14px;align-items:center;justify-content:space-between}
+.mobile-bar button{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer}
+.app{display:flex;min-height:100vh;align-items:flex-start}
+.sidebar{width:268px;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--card);border-right:1px solid var(--border);padding:14px 11px 24px;display:flex;flex-direction:column;gap:9px;z-index:60}
+.brand{background:linear-gradient(135deg,var(--navy),var(--indigo));color:#fff;padding:12px;border-radius:var(--r)}
+.brand small{display:block;font-size:.7rem;color:#bfdbfe;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.brand h1{margin:3px 0 0;font-size:.98rem;line-height:1.25}
+.sb-label{font-size:.69rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:0 3px;margin-bottom:3px}
+.mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg);padding:3px;border:1px solid var(--border);border-radius:var(--rs)}
+.mode-btn{border:none;background:transparent;color:var(--muted);padding:6px 4px;border-radius:6px;font-size:.74rem;font-weight:700;cursor:pointer}
+.mode-btn.active{background:var(--indigo);color:#fff}
+.study-btn{width:100%;border:1.5px solid var(--emerald);background:var(--emerald-soft);color:var(--emerald);padding:7px 10px;border-radius:var(--rs);font-size:.8rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+.study-btn.active{background:var(--emerald);color:#fff}
+.board-btn{width:100%;border:1.5px solid var(--purple);background:#f5f3ff;color:var(--purple);padding:7px 10px;border-radius:var(--rs);font-size:.8rem;font-weight:700;cursor:pointer;margin-top:5px}
+.board-btn:hover{background:var(--purple);color:#fff}
+.print-btn{width:100%;border:none;background:var(--navy);color:#fff;padding:8px 10px;border-radius:var(--rs);font-size:.8rem;font-weight:700;cursor:pointer;margin-top:5px}
+.print-btn:hover{background:var(--indigo)}
+.nav-list{display:flex;flex-direction:column;gap:3px}
+.nav-row{display:flex;align-items:center;gap:4px}
+.nav-btn{flex:1;text-align:left;border:1px solid transparent;background:transparent;color:var(--text);padding:6px 7px;border-radius:var(--rs);font-size:.79rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:7px}
+.nav-btn:hover{background:var(--indigo-soft);color:var(--indigo)}
+.nav-btn.active{background:var(--indigo-soft);color:var(--indigo);border-color:#bfdbfe;font-weight:700}
+.nav-num{min-width:24px;height:20px;padding:0 4px;border-radius:5px;background:#e2e8f0;color:var(--navy);font-size:.7rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.nav-btn.active .nav-num{background:var(--indigo);color:#fff}
+.chk-btn{border:1px solid var(--border);background:#fff;color:#94a3b8;width:24px;height:24px;border-radius:6px;font-size:.75rem;cursor:pointer;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}
+.chk-btn.done{background:var(--emerald);border-color:var(--emerald);color:#fff}
+
+.main{flex:1;min-width:0;max-width:1040px;margin:0 auto;padding:16px 20px 52px}
+.progress-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:var(--rs);padding:8px 14px;margin-bottom:14px;font-size:.84rem;box-shadow:var(--sh)}
+.prog-track{flex:1;min-width:120px;max-width:220px;height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+.prog-fill{height:100%;background:var(--emerald);width:0%;transition:width .25s ease}
+.pill{background:var(--indigo-soft);color:var(--indigo);font-weight:700;padding:3px 10px;border-radius:999px;font-size:.77rem}
+
+@media(max-width:900px){
+  .mobile-bar{display:flex}
+  .app{display:block}
+  .sidebar{position:fixed;top:46px;left:0;height:calc(100vh - 46px);width:min(285px,86vw);transform:translateX(-105%);transition:transform .2s ease;box-shadow:8px 0 24px rgba(15,23,42,.22)}
+  .sidebar.open{transform:translateX(0)}
+  .main{padding:12px 10px 44px}
+}
+
+/* Secciones */
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh);padding:20px;margin-bottom:20px}
+.sec.hidden-block{display:none}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;border-bottom:2px solid var(--indigo-soft);padding-bottom:10px;margin-bottom:16px}
+.sec-head h2{margin:0;color:var(--navy);font-size:clamp(1.12rem,2.2vw,1.42rem)}
+.sec-foot{margin-top:20px;padding-top:14px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.seq-btn{border:1px solid var(--indigo);background:var(--indigo-soft);color:var(--indigo);padding:8px 14px;border-radius:var(--rs);font-weight:700;font-size:.85rem;cursor:pointer}
+.seq-btn:hover{background:var(--indigo);color:#fff}
+
+/* Cajas, tablas y tarjetas */
+.box{background:#f8fafc;border:1px solid var(--border);border-left:4px solid var(--indigo);border-radius:var(--rs);padding:13px 15px;margin-bottom:15px}
+.box h3{margin:0 0 8px;color:var(--navy);font-size:1rem}
+.box-info{background:#f0f9ff;border-color:#bae6fd;border-left-color:#0284c7}
+.box-warn{background:var(--amber-soft);border-color:#fde68a;border-left-color:var(--amber);color:#78350f}
+.box-warn h3{color:var(--amber)}
+.box-warn ul{margin:0;padding-left:18px}
+.box-warn li{margin-bottom:4px;font-size:.9rem}
+
+.grid-auto{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.card-mini{background:#fff;border:1px solid var(--border);border-radius:var(--rs);padding:10px 12px;font-size:.88rem}
+.card-mini strong{display:block;color:var(--navy);margin-bottom:3px;font-size:.86rem}
+.map-btn{text-align:left;background:#fff;border:1px solid var(--border);border-radius:var(--rs);padding:10px 12px;cursor:pointer;width:100%}
+.map-btn:hover{border-color:var(--indigo);background:var(--indigo-soft)}
+.map-btn strong{display:block;color:var(--indigo);font-size:.88rem;margin-bottom:2px}
+.map-btn span{font-size:.8rem;color:var(--muted)}
+
+.tbl-wrap{overflow-x:auto}
+table.tbl{width:100%;border-collapse:collapse;background:#fff;font-size:.87rem;margin:6px 0}
+table.tbl th,table.tbl td{border:1px solid var(--border);padding:7px 9px;text-align:left}
+table.tbl th{background:var(--indigo-soft);color:var(--navy)}
+
+/* Ejemplos y problemas */
+.cards-stack{display:flex;flex-direction:column;gap:14px;margin:14px 0 18px}
+.ex-card{border:1px solid var(--border);border-radius:var(--r);background:#fff;overflow:hidden}
+.ex-head{background:#f1f5f9;padding:9px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--border)}
+.ex-head h3{margin:0;font-size:.96rem;color:var(--navy)}
+.loc-badge{display:inline-block;background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd;border-radius:999px;padding:2px 9px;font-size:.72rem;font-weight:700;margin-right:6px}
+.ex-body{padding:12px 14px}
+.enun{background:var(--indigo-soft);border:1px solid #bfdbfe;border-radius:var(--rs);padding:10px 13px;margin-bottom:10px;font-weight:500}
+.enun p{margin:0 0 8px}
+.enun p:last-child{margin-bottom:0}
+.enun ol{margin:6px 0 0;padding-left:20px}
+.ex-ctrls{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+.btn{border:1px solid #cbd5e1;background:#fff;color:var(--text);padding:5px 10px;border-radius:6px;font-size:.79rem;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--indigo-soft);border-color:var(--indigo)}
+.btn.active,.btn-pri{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.btn-graph{border:1px solid var(--indigo);background:#fff;color:var(--indigo);padding:4px 10px;border-radius:999px;font-size:.77rem;font-weight:700;cursor:pointer}
+.btn-graph:hover{background:var(--indigo);color:#fff}
+
+.steps-list{display:flex;flex-direction:column;gap:8px}
+.step-item.hidden{display:none}
+.st-read{background:#f0f9ff;border:1px solid #bae6fd;border-left:4px solid #0284c7;border-radius:var(--rs);padding:8px 11px;font-size:.89rem;color:#0c4a6e}
+.st-strat{background:var(--amber-soft);border:1px solid #fde68a;border-left:4px solid var(--amber);border-radius:var(--rs);padding:7px 11px;font-size:.88rem;color:#92400e}
+.st-box{background:#f8fafc;border:1px solid var(--border);border-left:4px solid var(--indigo);border-radius:var(--rs);padding:8px 11px;font-size:.91rem}
+.st-box b{color:var(--navy)}
+.st-sol{background:var(--emerald-soft);border:1px solid #a7f3d0;border-left:4px solid var(--emerald);border-radius:var(--rs);padding:8px 11px;color:var(--emerald);font-weight:600}
+
+/* Laboratorios SVG */
+.lab{border:1px solid #cbd5e1;border-radius:var(--r);background:#fff;overflow:hidden;margin:14px 0 18px}
+.lab-bar{background:#f1f5f9;padding:8px 12px;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.lab-title{font-weight:700;color:var(--navy);font-size:.89rem}
+.lab-ctrls{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.lab-sub{background:#f8fafc;padding:7px 12px;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:.8rem}
+.lab-sub label{display:inline-flex;align-items:center;gap:4px;font-weight:600;cursor:pointer}
+.lab-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr)}
+@media(max-width:820px){.lab-grid{grid-template-columns:1fr}}
+.svg-wrap{background:#fff;border-right:1px solid var(--border);display:flex;flex-direction:column}
+@media(max-width:820px){.svg-wrap{border-right:none;border-bottom:1px solid var(--border)}}
+.svg-box{position:relative;touch-action:none;user-select:none}
+.svg-foot{background:#f8fafc;border-top:1px solid var(--border);padding:5px 10px;font-size:.77rem;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px}
+.zoom-grp{display:inline-flex;gap:3px}
+.zoom-grp button{border:1px solid #cbd5e1;background:#fff;color:var(--navy);border-radius:5px;padding:1px 7px;font-size:.76rem;font-weight:700;cursor:pointer}
+.zoom-grp button:hover{background:var(--indigo-soft);border-color:var(--indigo)}
+.lab-panel{padding:10px 12px;background:#fafcff;font-size:.84rem;display:flex;flex-direction:column;gap:7px;max-height:470px;overflow-y:auto}
+.p-row{background:#fff;border:1px solid var(--border);border-radius:6px;padding:7px 9px}
+.p-row strong{color:var(--navy)}
+.slider-box{display:flex;align-items:center;gap:8px;background:var(--indigo-soft);border:1px solid #bfdbfe;padding:6px 9px;border-radius:6px;font-size:.81rem}
+.slider-box input{flex:1}
+
+/* Conversor, pestañas, Bloque 8 y Encuentra el fallo */
+.conv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:8px 0 10px}
+.conv-grid select{width:100%;padding:7px 9px;border:1px solid #94a3b8;border-radius:6px;background:#fff;font-size:.88rem}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tab-panel.hidden{display:none}
+.quiz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin-bottom:16px}
+.q-card{border:1px solid var(--border);border-radius:var(--r);padding:12px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.q-card h3{margin:0;color:var(--navy);font-size:.93rem}
+.q-in{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.q-in input,.q-in select{padding:5px 8px;border:1px solid #94a3b8;border-radius:6px;font-size:.87rem}
+.q-in input{width:120px}
+.fb{display:none;padding:7px 9px;border-radius:6px;font-size:.83rem;font-weight:600}
+.fb.ok{display:block;background:var(--emerald-soft);color:var(--emerald);border:1px solid #a7f3d0}
+.fb.err{display:block;background:var(--rose-soft);color:var(--rose);border:1px solid #fecdd3}
+.hint-box{display:none;background:var(--amber-soft);border:1px solid #fde68a;color:#92400e;padding:7px 9px;border-radius:6px;font-size:.82rem}
+.hint-box.show{display:block}
+.bug-line{width:100%;text-align:left;background:#f8fafc;border:1px solid var(--border);border-radius:6px;padding:7px 10px;font-size:.86rem;cursor:pointer;margin-bottom:5px;display:block}
+.bug-line:hover{border-color:var(--indigo);background:var(--indigo-soft)}
+.bug-line.hit-ok{background:var(--emerald-soft);border-color:var(--emerald);color:var(--emerald);font-weight:700}
+.bug-line.hit-err{background:var(--rose-soft);border-color:var(--rose);color:var(--rose)}
+
+.print-hdr,#printSheet{display:none}
+
+
+/* ===== Mejora estética v3 ===== */
+:root{--bg:#eef2f8;--sh:0 4px 18px rgba(15,23,42,.07);--sh2:0 10px 28px rgba(15,23,42,.12)}
+body{background:radial-gradient(1200px 500px at 85% -10%,#dbeafe 0,transparent 60%),radial-gradient(900px 500px at -10% 110%,#d1fae5 0,transparent 55%),var(--bg);background-attachment:fixed}
+:focus-visible{outline:3px solid #60a5fa;outline-offset:2px;border-radius:6px}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:9px}
+.sidebar{background:linear-gradient(180deg,#fff,#f8fafc)}
+.brand{position:relative;overflow:hidden;box-shadow:0 6px 16px rgba(29,78,216,.28)}
+.brand::after{content:"";position:absolute;right:-26px;top:-26px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.12)}
+.nav-btn{transition:background .15s,color .15s,transform .15s}.nav-btn:hover{transform:translateX(2px)}
+.nav-btn.active{box-shadow:inset 3px 0 0 var(--indigo)}
+.reset-btn{width:100%;border:1px dashed #cbd5e1;background:transparent;color:var(--muted);padding:6px 10px;border-radius:var(--rs);font-size:.74rem;font-weight:600;cursor:pointer;margin-top:5px}
+.reset-btn:hover{border-color:var(--rose);color:var(--rose);background:var(--rose-soft)}
+.progress-bar{position:relative;overflow:hidden;border:none;color:#fff;background:linear-gradient(120deg,#0f172a 0%,#1e3a8a 55%,#1d4ed8 100%);border-radius:18px;padding:16px 18px;margin-bottom:18px;gap:14px;flex-wrap:nowrap;box-shadow:var(--sh2)}
+.pb-main{display:flex;flex-direction:column;gap:7px;min-width:0;flex:1}
+.pb-kicker{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:#bfdbfe;font-weight:700}
+#progressTitle{font-size:clamp(1.05rem,2.4vw,1.5rem);line-height:1.2}
+.pb-prog{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:.78rem;color:#dbeafe}
+.progress-bar .prog-track{background:rgba(255,255,255,.22);max-width:200px}
+.progress-bar .prog-fill{background:linear-gradient(90deg,#34d399,#a7f3d0)}
+.progress-bar .pill{background:rgba(255,255,255,.16);color:#fff}
+.hero-anim{width:118px;height:118px;flex-shrink:0;border-radius:22px;border:1px solid rgba(255,255,255,.28);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+@media(max-width:560px){.hero-anim{width:78px;height:78px;border-radius:16px}.progress-bar{padding:12px}}
+.sec{position:relative;overflow:hidden;animation:rise .35s ease both}
+.sec::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--indigo),#06b6d4,var(--emerald))}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sec-head h2{letter-spacing:-.01em}
+.box,.card-mini,.map-btn,.q-card,.ex-card{transition:box-shadow .2s,transform .2s,border-color .2s}
+.q-card:hover,.ex-card:hover,.map-btn:hover{box-shadow:var(--sh2)}
+.map-btn:hover{transform:translateY(-2px)}
+.box{box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.lab{box-shadow:var(--sh)}
+.lab-bar{background:linear-gradient(90deg,#eef2ff,#f1f5f9)}
+.ex-head{background:linear-gradient(90deg,#eff6ff,#f8fafc)}
+.btn{transition:background .15s,border-color .15s,transform .1s,box-shadow .15s}.btn:hover{box-shadow:0 2px 8px rgba(29,78,216,.18)}.btn:active{transform:translateY(1px)}
+.btn-pri:hover{background:#1e40af}
+.q-in input,.q-in select{transition:border-color .15s,box-shadow .15s}
+.q-in input:focus,.q-in select:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 3px rgba(29,78,216,.18)}
+.tabs .btn{border-radius:999px;padding:7px 14px}
+.fb.warn{display:block;background:var(--amber-soft);color:#92400e;border:1px solid #fde68a}
+.tick{color:var(--emerald);font-weight:800}
+.cat-tag{display:inline-block;background:#e0e7ff;color:#3730a3;border-radius:999px;padding:1px 9px;font-size:.72rem;font-weight:800;letter-spacing:.02em;margin-bottom:4px}
+.hint-box b{color:#78350f}.hint-box>div+div{margin-top:6px}
+.chg{color:#dc2626;font-weight:800;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rs{display:flex;flex-direction:column;gap:6px;margin-top:6px;text-align:left}
+.rs-row{display:flex;gap:9px;align-items:flex-start;background:#fff;border:1px solid var(--border);border-radius:8px;padding:6px 9px}
+.rs-n{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--indigo);color:#fff;font-size:.74rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-top:2px}
+.rs-body{min-width:0;flex:1}.rs-t{font-size:.82rem;color:var(--muted)}
+.rs-e{font-family:var(--math);font-size:1.04em;overflow-x:auto;padding:2px 0;color:#0f172a}
+.rs-leg{font-size:.76rem;color:var(--muted)}
+.rs sub,.rs-e sub{font-size:.7em}
+body.board-mode .hero-anim{width:150px;height:150px}
+@media(prefers-reduced-motion:reduce){.sec{animation:none}*{transition:none!important}}
+
+/* Impresión limpia: Formulario Maestro O Ficha Aleatoria */
+@media print{
+  body{background:#fff;color:#000;font-size:10.5pt;line-height:1.38}
+  .sidebar,.mobile-bar,.progress-bar,.sec-foot,.no-print,.board-exit{display:none!important}
+  .app{display:block!important}
+  .main{max-width:100%!important;padding:0!important;margin:0!important}
+  body:not(.print-sheet-mode) #b1,body:not(.print-sheet-mode) #b2,body:not(.print-sheet-mode) #b3,body:not(.print-sheet-mode) #b3b,body:not(.print-sheet-mode) #b4,body:not(.print-sheet-mode) #b5,body:not(.print-sheet-mode) #b6,body:not(.print-sheet-mode) #b7,body:not(.print-sheet-mode) #b8{display:none!important}
+  body:not(.print-sheet-mode) #b0{display:block!important;border:none!important;box-shadow:none!important;padding:0!important;margin:0!important}
+  body:not(.print-sheet-mode) #b0 .sec-head{display:none!important}
+  body:not(.print-sheet-mode) .print-hdr{display:block!important;border-bottom:2px solid var(--navy);padding-bottom:6px;margin-bottom:10px}
+  body.print-sheet-mode .app{display:none!important}
+  body.print-sheet-mode #printSheet{display:block!important;padding:0;margin:0}
+  #printSheet .rs-row{break-inside:avoid;border-color:#cbd5e1}
+  #printSheet li{break-inside:avoid}
+  body{background:#fff!important}
+  .sheet-break{page-break-before:always;border-top:2px solid #0f172a;padding-top:10px;margin-top:16px}
+  .grid-auto{grid-template-columns:repeat(2,1fr)!important;gap:6px!important}
+  .box,.card-mini{break-inside:avoid;box-shadow:none!important}
+}
+</style>
+</head>
+<body>
+
+<button type="button" class="board-exit" id="boardExitBtn">✕ Salir del Modo Pizarra</button>
+
+<div class="mobile-bar">
+  <strong>Unidad 5 · Geometría Analítica</strong>
+  <button type="button" id="mobileMenuBtn">☰ Menú de bloques</button>
+</div>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <small>1.º Bachillerato · Matemáticas I</small>
+      <h1>Geometría Analítica</h1>
+    </div>
+
+    <div>
+      <div class="sb-label">Modo de vista</div>
+      <div class="mode-switch">
+        <button type="button" class="mode-btn active" data-view="single">Bloque actual</button>
+        <button type="button" class="mode-btn" data-view="all">Unidad completa</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sb-label">Herramientas de estudio y aula</div>
+      <button type="button" class="study-btn" id="studyBtn"><span>Modo Autoestudio</span><span id="studyBadge">OFF</span></button>
+      <button type="button" class="board-btn" id="boardModeBtn">🖥️ Modo Pizarra Digital</button>
+      <button type="button" class="print-btn" id="printBtn">🖨️ Imprimir Formulario (PDF)</button>
+      <button type="button" class="reset-btn" id="resetProgBtn">↺ Borrar progreso guardado</button>
+    </div>
+
+    <div>
+      <div class="sb-label">Bloques (marca ✓ al repasar)</div>
+      <nav class="nav-list" id="navList">
+        <div class="nav-row"><button type="button" class="nav-btn active" data-goto="b0"><span class="nav-num">0</span>Introducción y Formulario</button><button type="button" class="chk-btn" data-chk="b0" title="Marcar como repasado">✓</button></div>
+        <div class="nav-row"><button type="button" class="nav-btn" data-goto="b1"><span class="nav-num">1</span>Puntos y Vectores</button><button type="button" class="chk-btn" data-chk="b1" title="Marcar como repasado">✓</button></div>
+        <div class="nav-row"><button type="button" class="nav-btn" data-goto="b2"><span class="nav-num">2</span>Ecuaciones de la Recta</button><button type="button" class="chk-btn" data-chk="b2" title="Marcar como repasado">✓</button></div>
+        <div class="nav-row"><button type="button" class="nav-btn" data-goto="b3"><span class="nav-num">3</span>Posiciones Relativas y Haces</button><button type="button" class="chk-btn" data-chk="b3" title="Marcar como repasado">✓</button></div>
+        <div class="nav-row"><button type="button" class="nav-btn" data-goto="b3b"><span class="nav-num">3B</span>Puntos Notables</button><button type="button" class="chk-btn" data-chk="b3b" title="Marcar como repasado">✓</button></div>
+        <div class="nav-row"><button type="button" class="nav-btn" data-goto="b4"><span class="nav-num">4</span>Distancias y Áreas</button><button type="button" class="chk-btn" data-chk="b4" title="Marcar como repasado">✓</button></div>
+        <div class="nav-row"><button type="button" class="nav-btn" data-goto="b5"><span class="nav-num">5</span>Rectas y Bisectrices</button><button type="button" class="chk-btn" data-chk="b5" title="Marcar como repasado">✓</button></div>
+        <div class="nav-row"><button type="button" class="nav-btn" data-goto="b6"><span class="nav-num">6</span>Ángulos y Triángulos</button><button type="button" class="chk-btn" data-chk="b6" title="Marcar como repasado">✓</button></div>
+        <div class="nav-row"><button type="button" class="nav-btn" data-goto="b7"><span class="nav-num">7</span>Problemas Comarca de Baza</button><button type="button" class="chk-btn" data-chk="b7" title="Marcar como repasado">✓</button></div>
+        <div class="nav-row"><button type="button" class="nav-btn" data-goto="b8"><span class="nav-num">8</span>Autoevaluación y Entrenador</button><button type="button" class="chk-btn" data-chk="b8" title="Marcar como repasado">✓</button></div>
+      </nav>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="progress-bar no-print">
+      <div class="pb-main">
+        <small class="pb-kicker">Unidad 5 · Matemáticas I · 1.º Bachillerato</small>
+        <span id="progressTitle"><strong>0. Introducción y Formulario</strong></span>
+        <div class="pb-prog">
+          <span id="repTxt">Repasados: 0/10</span>
+          <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+          <span class="pill" id="progressPill">Bloque 1 de 10</span>
+        </div>
+      </div>
+      <svg class="hero-anim" id="heroAnim" viewBox="0 0 200 200" role="img" aria-label="Animación: un punto recorre una circunferencia y se muestra su distancia a una recta">
+        <defs><clipPath id="haClip"><rect width="200" height="200" rx="22"/></clipPath></defs>
+        <g clip-path="url(#haClip)">
+          <rect width="200" height="200" fill="#0b1220"/>
+          <g stroke="rgba(148,163,184,.16)" stroke-width="1">
+            <path d="M20 0V200M40 0V200M60 0V200M80 0V200M120 0V200M140 0V200M160 0V200M180 0V200M0 20H200M0 40H200M0 60H200M0 80H200M0 120H200M0 140H200M0 160H200M0 180H200"/>
+          </g>
+          <g stroke="#94a3b8" stroke-width="1.4"><path d="M0 100H200M100 0V200"/></g>
+          <circle cx="100" cy="100" r="58" fill="none" stroke="rgba(125,211,252,.35)" stroke-dasharray="3 4"/>
+          <line x1="14" y1="150" x2="190" y2="44" stroke="#34d399" stroke-width="2.4"/>
+          <text x="164" y="66" fill="#34d399" font-size="13" font-weight="700" font-family="Georgia,serif">r</text>
+          <line id="ha-px" stroke="rgba(251,191,36,.6)" stroke-dasharray="3 3"/>
+          <line id="ha-py" stroke="rgba(251,191,36,.6)" stroke-dasharray="3 3"/>
+          <line id="ha-vec" stroke="#7dd3fc" stroke-width="2.4"/>
+          <line id="ha-d" stroke="#f472b6" stroke-width="2" stroke-dasharray="5 3"/>
+          <circle id="ha-F" r="3.6" fill="#34d399"/>
+          <circle cx="100" cy="100" r="3" fill="#e2e8f0"/>
+          <circle id="ha-P" r="5.5" fill="#fbbf24" stroke="#0b1220" stroke-width="1.5"/>
+          <text id="ha-lP" fill="#fde68a" font-size="13" font-weight="700" font-family="Georgia,serif">P</text>
+          <text id="ha-lD" fill="#f9a8d4" font-size="12" font-style="italic" font-family="Georgia,serif">d</text>
+        </g>
+      </svg>
+    </div>
+
+    <section class="sec" id="b0">
+      <div class="print-hdr">
+        <h1>Unidad 5 · Geometría Analítica — Formulario Maestro y Errores Frecuentes</h1>
+        <p>1.º de Bachillerato · Matemáticas I (Andalucía)</p>
+      </div>
+      <div class="sec-head">
+        <h2>0. Introducción, Guía de Estudio y Formulario Maestro</h2>
+        <button type="button" class="btn btn-pri no-print" onclick="window.print()">🖨️ Imprimir chuleta</button>
+      </div>
+
+      <div class="no-print">
+        <div class="grid-auto" style="margin-bottom:14px">
+          <div class="card-mini"><strong>Paso 1 · Explora en el plano</strong>Arrastra los puntos de cada laboratorio SVG isótropo (con zoom y centrado) para ver cómo cambian ecuaciones, distancias y ángulos en tiempo real.</div>
+          <div class="card-mini"><strong>Paso 2 · Practica con Modo Autoestudio</strong>Activa «Modo Autoestudio» en la barra lateral para ocultar los desarrollos y revela cada cálculo con «Siguiente paso».</div>
+          <div class="card-mini"><strong>Paso 3 · Consolida y entrena</strong>Resuelve los 7 problemas de la comarca de Baza, las actividades guiadas, «Encuentra el fallo» y el Simulacro de Examen.</div>
+        </div>
+        <div class="grid-auto" style="margin-bottom:16px">
+          <button type="button" class="map-btn" data-goto="b1"><strong>1. Puntos y Vectores</strong><span>Suma/resta gráfica, módulo, producto escalar, punto medio, simétrico y alineación.</span></button>
+          <button type="button" class="map-btn" data-goto="b2"><strong>2. Ecuaciones de la Recta</strong><span>Las 7 ecuaciones, rectas especiales, conversor interactivo y mediatriz.</span></button>
+          <button type="button" class="map-btn" data-goto="b3"><strong>3. Posiciones Relativas y Haces</strong><span>Posiciones relativas, estudio con parámetro m, simétrico y haces.</span></button>
+          <button type="button" class="map-btn" data-goto="b3b"><strong>3B. Puntos Notables del Triángulo</strong><span>Baricentro G, Circuncentro O, Ortocentro H, Incentro I y Recta de Euler.</span></button>
+          <button type="button" class="map-btn" data-goto="b4"><strong>4. Distancias y Áreas</strong><span>Distancia punto-punto, punto-recta (2 métodos), rombo y paralelogramo.</span></button>
+          <button type="button" class="map-btn" data-goto="b5"><strong>5. Rectas y Bisectrices</strong><span>Distancia entre paralelas, bisectrices interior/exterior e incentro.</span></button>
+          <button type="button" class="map-btn" data-goto="b6"><strong>6. Ángulos y Triángulos</strong><span>Goniómetro interactivo, paso a ° ′ ″ y resolución de triángulos.</span></button>
+          <button type="button" class="map-btn" data-goto="b7"><strong>7. Problemas Comarca de Baza</strong><span>7 problemas reales del Altiplano y Geoparque + Lab SVG 7.</span></button>
+          <button type="button" class="map-btn" data-goto="b8"><strong>8. Autoevaluación y Entrenador</strong><span>Actividades guiadas, entrenador infinito, encuentra el fallo y simulacro.</span></button>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>Formulario Maestro · Unidad 5 (Geometría Analítica)</h3>
+        <div class="grid-auto" id="formulaMaster"></div>
+      </div>
+
+      <div class="box box-warn">
+        <h3>Chuleta Consolidada · Errores Frecuentes de Examen</h3>
+        <ul>
+          <li><strong>1. Orden al restar:</strong> El vector <span class="m"><span class="vec">AB</span></span> es extremo menos origen (<span class="m">B − A</span>), nunca <span class="m">A − B</span>.</li>
+          <li><strong>2. Punto medio vs. simétrico:</strong> El punto medio es <span class="m">(A+B)/2</span>; el simétrico de <span class="m">A</span> respecto a <span class="m">B</span> es <span class="m">A′ = 2B − A</span>.</li>
+          <li><strong>3. Cero en el denominador:</strong> En la ecuación continua, <span class="m">(x+2)/0 = (y−7)/(−5)</span> es un simbolismo para la recta vertical <span class="m">x = −2</span>, no una división real.</li>
+          <li><strong>4. Vectores de la general:</strong> En <span class="m">ax + by + c = 0</span>, <span class="m"><span class="vec">n</span> = (a, b)</span> y <span class="m"><span class="vec">d</span> = (−b, a)</span>.</li>
+          <li><strong>5. Paralelas vs. coincidentes:</strong> Si <span class="m">a/a′ = b/b′</span>, comprueba siempre <span class="m">c/c′</span>.</li>
+          <li><strong>6. Valor absoluto en distancias:</strong> Pasa primero a forma general y desdobla siempre <span class="m">|X| = K</span> en <span class="m">X = +K</span> y <span class="m">X = −K</span>.</li>
+          <li><strong>7. Distancia entre paralelas:</strong> Iguala primero los coeficientes <span class="m">a</span> y <span class="m">b</span> de ambas rectas antes de aplicar <span class="m">|c′−c|/√(a²+b²)</span>.</li>
+          <li><strong>8. Ángulos de triángulos:</strong> Entre dos rectas SÍ se pone valor absoluto (<span class="m">α ≤ 90°</span>); en ángulos interiores de un triángulo NO se pone valor absoluto para detectar ángulos obtusos.</li>
+        </ul>
+      </div>
+
+      <div class="sec-foot">
+        <span></span>
+        <button type="button" class="seq-btn" data-goto="b1">Bloque siguiente: 1. Puntos y Vectores →</button>
+      </div>
+    </section>
+
+    <!-- ==================== BLOQUE 1 ==================== -->
+    <section class="sec hidden-block" id="b1">
+      <div class="sec-head">
+        <h2>1. Puntos y Vectores en el Plano</h2>
+        <span class="pill">Labs SVG 1A y 1B + 3 ejemplos</span>
+      </div>
+
+      <div class="box">
+        <h3>Teoría esencial</h3>
+        <p style="margin:0 0 8px">El vector de posición de <span class="m">A(a<sub>1</sub>, a<sub>2</sub>)</span> es <span class="m"><span class="vec">OA</span> = (a<sub>1</sub>, a<sub>2</sub>)</span>. Dados <span class="m">A(a<sub>1</sub>, a<sub>2</sub>)</span> y <span class="m">B(b<sub>1</sub>, b<sub>2</sub>)</span>, el vector <span class="m"><span class="vec">AB</span> = (b<sub>1</sub>−a<sub>1</sub>, b<sub>2</sub>−a<sub>2</sub>)</span> indica el desplazamiento de <span class="m">A</span> a <span class="m">B</span>. Gráficamente, <span class="m"><span class="vec">u</span>+<span class="vec">v</span></span> se construye por la <strong>regla del paralelogramo</strong> o la <strong>regla poligonal</strong>, y <span class="m"><span class="vec">u</span>−<span class="vec">v</span> = <span class="vec">u</span>+(−<span class="vec">v</span>)</span> une el extremo de <span class="m"><span class="vec">v</span></span> con el de <span class="m"><span class="vec">u</span></span>. Tres puntos están alineados si <span class="m"><span class="vec">AB</span></span> y <span class="m"><span class="vec">AC</span></span> son proporcionales. El punto medio es <span class="m">M = (<span class="frac"><span class="num">a<sub>1</sub>+b<sub>1</sub></span><span class="den">2</span></span>, <span class="frac"><span class="num">a<sub>2</sub>+b<sub>2</sub></span><span class="den">2</span></span>)</span> y el simétrico de <span class="m">A</span> respecto de <span class="m">B</span> es <span class="m">A′ = 2B − A</span>.</p>
+        <div class="box box-info" style="margin:8px 0 0">
+          <strong>Recordatorio exprés:</strong> Módulo <span class="m">|<span class="vec">u</span>| = <span class="sqrt"><span class="rad">u<sub>1</sub><sup>2</sup>+u<sub>2</sub><sup>2</sup></span></span></span> · Producto escalar <span class="m"><span class="vec">u</span>·<span class="vec">v</span> = u<sub>1</sub>v<sub>1</sub> + u<sub>2</sub>v<sub>2</sub></span> · Perpendicularidad <span class="m"><span class="vec">u</span> ⊥ <span class="vec">v</span> ⇔ <span class="vec">u</span>·<span class="vec">v</span> = 0</span> · Regla rápida del vector perpendicular: <span class="m">(u<sub>1</sub>, u<sub>2</sub>) ⊥ (−u<sub>2</sub>, u<sub>1</sub>)</span>.
+        </div>
+      </div>
+
+      <div class="lab" id="lab1a">
+        <div class="lab-bar">
+          <span class="lab-title">Lab SVG 1A · Suma y Resta Gráfica de Vectores</span>
+          <div class="lab-ctrls">
+            <button type="button" class="btn active" data-1a="para">Paralelogramo</button>
+            <button type="button" class="btn" data-1a="poly">Poligonal</button>
+            <button type="button" class="btn" data-1a="subopp">Resta u+(−v)</button>
+            <button type="button" class="btn" data-1a="subdir">Resta directa v→u</button>
+            <button type="button" class="btn" data-snap="1a">Paso: 0,5</button>
+          </div>
+        </div>
+        <div class="lab-grid">
+          <div class="svg-wrap"><div class="svg-box" id="svgBox1a"></div><div class="svg-foot"><span>Arrastra los extremos de u y v</span><span class="zoom-grp" data-zlab="1a"></span><span id="cur1a">Cursor: (0,0; 0,0)</span></div></div>
+          <div class="lab-panel" id="panel1a"></div>
+        </div>
+      </div>
+
+      <div class="lab" id="lab1b">
+        <div class="lab-bar">
+          <span class="lab-title">Lab SVG 1B · Punto Medio, Simétrico, Alineación y Paralelogramo</span>
+          <div class="lab-ctrls">
+            <button type="button" class="btn active" data-1b="mid">Ej. 1.1 (M y A′)</button>
+            <button type="button" class="btn" data-1b="align">Ej. 1.2 (Alineación)</button>
+            <button type="button" class="btn" data-1b="para">Ej. 1.3 (Paralelogramo)</button>
+            <button type="button" class="btn" data-snap="1b">Paso: 0,5</button>
+          </div>
+        </div>
+        <div class="lab-grid">
+          <div class="svg-wrap"><div class="svg-box" id="svgBox1b"></div><div class="svg-foot"><span>Arrastra A, B y C</span><span class="zoom-grp" data-zlab="1b"></span><span id="cur1b">Cursor: (0,0; 0,0)</span></div></div>
+          <div class="lab-panel" id="panel1b"></div>
+        </div>
+      </div>
+
+      <div class="cards-stack" id="exB1"></div>
+      <div class="box box-warn">
+        <h3>⚠️ Errores frecuentes de examen (Bloque 1)</h3>
+        <ul>
+          <li>Restar <span class="m">A − B</span> en lugar de extremo menos origen (<span class="m">B − A</span>).</li>
+          <li>Confundir el punto medio <span class="m">(A+B)/2</span> con el simétrico <span class="m">2B − A</span>.</li>
+          <li>No proteger con paréntesis las coordenadas negativas al restar (p. ej. <span class="m">3 − (−1) = 4</span>).</li>
+        </ul>
+      </div>
+
+      <div class="sec-foot">
+        <button type="button" class="seq-btn" data-goto="b0">← Bloque anterior: 0. Introducción</button>
+        <button type="button" class="seq-btn" data-goto="b2">Bloque siguiente: 2. Ecuaciones de la Recta →</button>
+      </div>
+    </section>
+
+    <!-- ==================== BLOQUE 2 ==================== -->
+    <section class="sec hidden-block" id="b2">
+      <div class="sec-head">
+        <h2>2. Ecuaciones de la Recta</h2>
+        <span class="pill">Conversor 7 ecuaciones + Lab SVG 2</span>
+      </div>
+
+      <div class="box">
+        <h3>Rectas especiales y el «cero en el denominador»</h3>
+        <div class="grid-auto">
+          <div class="card-mini"><strong>Horizontales: y = b (Eje OX: y = 0)</strong><span class="m"><span class="vec">d</span> = (1, 0)</span> · <span class="m">m = 0</span></div>
+          <div class="card-mini"><strong>Verticales: x = a (Eje OY: x = 0)</strong><span class="m"><span class="vec">d</span> = (0, 1)</span> · No existe <span class="m">m</span> ni explícita</div>
+          <div class="card-mini"><strong>Bisectrices: y = x · y = −x</strong>Ángulos <span class="m">45° (m=1)</span> y <span class="m">135° (m=−1)</span></div>
+        </div>
+        <div class="box box-info" style="margin:10px 0 0">
+          <strong>El cero en el denominador:</strong> <span class="m"><span class="frac"><span class="num">x+2</span><span class="den">0</span></span> = <span class="frac"><span class="num">y−7</span><span class="den">−5</span></span></span> es un simbolismo que indica <span class="m">d<sub>1</sub> = 0</span> y <span class="m">x + 2 = 0</span> (recta vertical <span class="m">x = −2</span>). No es una división real y estas rectas no tienen ecuación punto-pendiente ni explícita.
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>Mapa Interactivo de Conversión entre las 7 Ecuaciones</h3>
+        <div class="conv-grid">
+          <div><label for="convFrom"><strong>Parto de:</strong></label><select id="convFrom"></select></div>
+          <div><label for="convTo"><strong>Quiero llegar a:</strong></label><select id="convTo"></select></div>
+        </div>
+        <div id="convOut" class="card-mini"></div>
+      </div>
+
+      <div class="lab" id="lab2">
+        <div class="lab-bar">
+          <span class="lab-title">Lab SVG 2 · Las 7 Ecuaciones en Vivo</span>
+          <div class="lab-ctrls">
+            <button type="button" class="btn" data-2p="ex21">Ej. 2.1: A(2,−5), d=(−3,7)</button>
+            <button type="button" class="btn" data-2p="ex22">Ej. 2.2: Mediatriz AB</button>
+            <button type="button" class="btn" data-2p="vert">Vertical x=−2</button>
+            <button type="button" class="btn" data-snap="2">Paso: 0,5</button>
+          </div>
+        </div>
+        <div class="lab-sub">
+          <label><input type="checkbox" id="c2Par"> Paralela por P</label>
+          <label><input type="checkbox" id="c2Perp"> Perpendicular por P</label>
+          <label><input type="checkbox" id="c2Med"> Mediatriz de AB</label>
+        </div>
+        <div class="lab-grid">
+          <div class="svg-wrap"><div class="svg-box" id="svgBox2"></div><div class="svg-foot"><span>Arrastra A, B y P</span><span class="zoom-grp" data-zlab="2"></span><span id="cur2">Cursor: (0,0; 0,0)</span></div></div>
+          <div class="lab-panel" id="panel2"></div>
+        </div>
+      </div>
+
+      <div class="cards-stack" id="exB2"></div>
+      <div class="box box-warn">
+        <h3>⚠️ Errores frecuentes de examen (Bloque 2)</h3>
+        <ul>
+          <li>Confundir el vector normal <span class="m"><span class="vec">n</span>=(a, b)</span> con el director <span class="m"><span class="vec">d</span>=(−b, a)</span>.</li>
+          <li>Leer mal los signos del punto: en <span class="m">y + 5</span>, la coordenada es <span class="m">a<sub>2</sub> = −5</span>.</li>
+        </ul>
+      </div>
+
+      <div class="sec-foot">
+        <button type="button" class="seq-btn" data-goto="b1">← Bloque anterior: 1. Puntos y Vectores</button>
+        <button type="button" class="seq-btn" data-goto="b3">Bloque siguiente: 3. Posiciones Relativas y Haces →</button>
+      </div>
+    </section>
+
+    <!-- ==================== BLOQUE 3 ==================== -->
+    <section class="sec hidden-block" id="b3">
+      <div class="sec-head">
+        <h2>3. Posiciones Relativas, Simetría y Haces de Rectas</h2>
+        <span class="pill">Lab SVG 3A + 4 ejemplos</span>
+      </div>
+
+      <div class="box">
+        <h3>Posiciones relativas de dos rectas</h3>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>Posición</th><th>Coeficientes general</th><th>Pendientes</th><th>Corte</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Coincidentes</strong></td><td class="m">a/a′ = b/b′ = c/c′</td><td class="m">m = m′, n = n′</td><td>Infinitos puntos</td></tr>
+              <tr><td><strong>Paralelas</strong></td><td class="m">a/a′ = b/b′ ≠ c/c′</td><td class="m">m = m′, n ≠ n′</td><td>Ningún punto</td></tr>
+              <tr><td><strong>Secantes oblicuas</strong></td><td class="m">a/a′ ≠ b/b′</td><td class="m">m ≠ m′</td><td>Un punto P</td></tr>
+              <tr><td><strong>Perpendiculares</strong></td><td class="m">aa′ + bb′ = 0</td><td class="m">m · m′ = −1</td><td>Un punto (90°)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="lab" id="lab3a">
+        <div class="lab-bar">
+          <span class="lab-title">Lab SVG 3A · Posiciones, Simétrico y Haces</span>
+          <div class="lab-ctrls">
+            <button type="button" class="btn active" data-3a="pos">Posiciones</button>
+            <button type="button" class="btn" data-3a="sym">Simétrico P′</button>
+            <button type="button" class="btn" data-3a="haz">Haz secante</button>
+            <button type="button" class="btn" data-3a="hazp">Haz paralelo</button>
+            <button type="button" class="btn" data-snap="3a">Paso: 0,5</button>
+          </div>
+        </div>
+        <div class="lab-sub">
+          <button type="button" class="btn" data-3ap="perp">Ej. 3.1: ⊥ en (4,1)</button>
+          <button type="button" class="btn" data-3ap="sym">Ej. 3.3: P(1,1)→P′(4,0)</button>
+          <button type="button" class="btn" data-3ap="hazA">Ej. 3.4: Haz por A(3,5)</button>
+        </div>
+        <div class="lab-grid">
+          <div class="svg-wrap"><div class="svg-box" id="svgBox3a"></div><div class="svg-foot"><span>Arrastra los puntos o desliza k</span><span class="zoom-grp" data-zlab="3a"></span><span id="cur3a">Cursor: (0,0; 0,0)</span></div></div>
+          <div class="lab-panel" id="panel3a"></div>
+        </div>
+      </div>
+
+      <div class="cards-stack" id="exB3"></div>
+      <div class="box box-warn">
+        <h3>⚠️ Errores frecuentes de examen (Bloque 3)</h3>
+        <ul>
+          <li>Olvidar comprobar <span class="m">c/c′</span> cuando <span class="m">a/a′ = b/b′</span>.</li>
+          <li>Confundir la proyección ortogonal <span class="m">M</span> con el simétrico <span class="m">P′ = 2M − P</span>.</li>
+        </ul>
+      </div>
+
+      <div class="sec-foot">
+        <button type="button" class="seq-btn" data-goto="b2">← Bloque anterior: 2. Ecuaciones de la Recta</button>
+        <button type="button" class="seq-btn" data-goto="b3b">Bloque siguiente: 3B. Puntos Notables →</button>
+      </div>
+    </section>
+
+    <!-- ==================== BLOQUE 3B ==================== -->
+    <section class="sec hidden-block" id="b3b">
+      <div class="sec-head">
+        <h2>3B. Puntos y Rectas Notables del Triángulo</h2>
+        <span class="pill">Lab SVG 3B + Recta de Euler</span>
+      </div>
+
+      <div class="box">
+        <h3>Tabla resumen y Recta de Euler</h3>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>Punto notable</th><th>Rectas</th><th>Propiedad</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Baricentro (G)</strong></td><td>Medianas</td><td>Centro de gravedad: <span class="m">G = (A+B+C)/3</span></td></tr>
+              <tr><td><strong>Circuncentro (O)</strong></td><td>Mediatrices</td><td>Centro de la circunscrita (<span class="m">d(O,A)=d(O,B)=d(O,C)</span>)</td></tr>
+              <tr><td><strong>Ortocentro (H)</strong></td><td>Alturas</td><td>En triángulos rectángulos coincide con el vértice recto</td></tr>
+              <tr><td><strong>Incentro (I)</strong></td><td>Bisectrices interiores</td><td>Centro de la inscrita (equidista de los 3 lados)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin:6px 0 0;font-size:.9rem"><strong>Recta de Euler:</strong> <span class="m">O, G</span> y <span class="m">H</span> están siempre alineados y cumplen <span class="m">G = (2O + H)/3</span> (es decir, <span class="m"><span class="vec">OH</span> = 3·<span class="vec">OG</span></span>).</p>
+      </div>
+
+      <div class="lab" id="lab3b">
+        <div class="lab-bar">
+          <span class="lab-title">Lab SVG 3B · Laboratorio Unificado de Puntos Notables</span>
+          <div class="lab-ctrls">
+            <button type="button" class="btn" data-3bp="def">Triángulo ejemplo</button>
+            <button type="button" class="btn" data-3bp="rect">Triángulo rectángulo</button>
+            <button type="button" class="btn" data-snap="3b">Paso: 0,5</button>
+          </div>
+        </div>
+        <div class="lab-sub">
+          <label style="color:#1d4ed8"><input type="checkbox" id="c3bG" checked> Medianas + G</label>
+          <label style="color:#047857"><input type="checkbox" id="c3bO" checked> Mediatrices + O + Circunscrita</label>
+          <label style="color:#be123c"><input type="checkbox" id="c3bH" checked> Alturas + H</label>
+          <label style="color:#b45309"><input type="checkbox" id="c3bI"> Bisectrices + I + Inscrita</label>
+          <label style="color:#6d28d9"><input type="checkbox" id="c3bE" checked> Recta de Euler</label>
+        </div>
+        <div class="lab-grid">
+          <div class="svg-wrap"><div class="svg-box" id="svgBox3b"></div><div class="svg-foot"><span>Arrastra los vértices A, B y C</span><span class="zoom-grp" data-zlab="3b"></span><span id="cur3b">Cursor: (0,0; 0,0)</span></div></div>
+          <div class="lab-panel" id="panel3b"></div>
+        </div>
+      </div>
+
+      <div class="cards-stack" id="exB3b"></div>
+
+      <div class="sec-foot">
+        <button type="button" class="seq-btn" data-goto="b3">← Bloque anterior: 3. Posiciones Relativas</button>
+        <button type="button" class="seq-btn" data-goto="b4">Bloque siguiente: 4. Distancias y Áreas →</button>
+      </div>
+    </section>
+
+    <!-- ==================== BLOQUE 4 ==================== -->
+    <section class="sec hidden-block" id="b4">
+      <div class="sec-head">
+        <h2>4. Distancias y Áreas</h2>
+        <span class="pill">Lab SVG 4 + 4 ejemplos</span>
+      </div>
+
+      <div class="box">
+        <h3>Fórmulas esenciales</h3>
+        <div class="grid-auto">
+          <div class="card-mini"><strong>Punto a punto</strong><span class="m">d(P,Q) = <span class="sqrt"><span class="rad">(q<sub>1</sub>−p<sub>1</sub>)<sup>2</sup>+(q<sub>2</sub>−p<sub>2</sub>)<sup>2</sup></span></span></span></div>
+          <div class="card-mini"><strong>Punto a recta</strong><span class="m">d(P,r) = <span class="frac"><span class="num"><span class="abs">ax<sub>0</sub>+by<sub>0</sub>+c</span></span><span class="den"><span class="sqrt"><span class="rad">a<sup>2</sup>+b<sup>2</sup></span></span></span></span></span></div>
+          <div class="card-mini"><strong>Áreas</strong>Triángulo <span class="m">b·h/2</span> · Paralelogramo <span class="m">b·h</span> · Rombo <span class="m">D·d/2</span></div>
+        </div>
+      </div>
+
+      <div class="lab" id="lab4">
+        <div class="lab-bar">
+          <span class="lab-title">Lab SVG 4 · Distancias y Áreas</span>
+          <div class="lab-ctrls">
+            <button type="button" class="btn active" data-4="dist">d(P, r)</button>
+            <button type="button" class="btn" data-4="tri">Triángulo ABC</button>
+            <button type="button" class="btn" data-4="rombo">Rombo (39 u²)</button>
+            <button type="button" class="btn" data-4="para">Paralelogramo (14 u²)</button>
+            <button type="button" class="btn" data-snap="4">Paso: 0,5</button>
+          </div>
+        </div>
+        <div class="lab-grid">
+          <div class="svg-wrap"><div class="svg-box" id="svgBox4"></div><div class="svg-foot"><span>Arrastra los puntos</span><span class="zoom-grp" data-zlab="4"></span><span id="cur4">Cursor: (0,0; 0,0)</span></div></div>
+          <div class="lab-panel" id="panel4"></div>
+        </div>
+      </div>
+
+      <div class="cards-stack" id="exB4"></div>
+      <div class="box box-warn">
+        <h3>⚠️ Errores frecuentes de examen (Bloque 4)</h3>
+        <ul>
+          <li>Aplicar <span class="m">d(P,r)</span> sin pasar antes a <span class="m">ax + by + c = 0</span>.</li>
+          <li>No racionalizar denominadores con raíces cuadradas cuando el resultado es exacto.</li>
+        </ul>
+      </div>
+
+      <div class="sec-foot">
+        <button type="button" class="seq-btn" data-goto="b3b">← Bloque anterior: 3B. Puntos Notables</button>
+        <button type="button" class="seq-btn" data-goto="b5">Bloque siguiente: 5. Rectas y Bisectrices →</button>
+      </div>
+    </section>
+
+    <!-- ==================== BLOQUE 5 ==================== -->
+    <section class="sec hidden-block" id="b5">
+      <div class="sec-head">
+        <h2>5. Distancia entre Rectas y Bisectrices</h2>
+        <span class="pill">Lab SVG 5 + 3 ejemplos</span>
+      </div>
+
+      <div class="box">
+        <h3>Paralelas y bisectrices</h3>
+        <p style="margin:0 0 8px">Para dos rectas paralelas con <strong>iguales coeficientes a y b</strong>: <span class="m">d(r,s) = <span class="frac"><span class="num"><span class="abs">c′−c</span></span><span class="den"><span class="sqrt"><span class="rad">a<sup>2</sup>+b<sup>2</sup></span></span></span></span></span>. Las bisectrices de dos rectas secantes cumplen <span class="m"><span class="frac"><span class="num">ax+by+c</span><span class="den"><span class="sqrt"><span class="rad">a<sup>2</sup>+b<sup>2</sup></span></span></span></span> = ±<span class="frac"><span class="num">a′x+b′y+c′</span><span class="den"><span class="sqrt"><span class="rad">a′<sup>2</sup>+b′<sup>2</sup></span></span></span></span></span>.</p>
+        <div class="box box-info" style="margin:0">
+          <strong>Cómo distinguir bisectriz interior vs. exterior en un triángulo:</strong> Sustituye los otros dos vértices en la bisectriz; la <strong>interior</strong> los deja en semiplanos opuestos (signos distintos), mientras que la exterior los deja al mismo lado (mismo signo) o resulta paralela al lado opuesto.
+        </div>
+      </div>
+
+      <div class="lab" id="lab5">
+        <div class="lab-bar">
+          <span class="lab-title">Lab SVG 5 · Paralelas, Bisectrices e Incentro</span>
+          <div class="lab-ctrls">
+            <button type="button" class="btn active" data-5="par">Paralelas (c′)</button>
+            <button type="button" class="btn" data-5="bis">Bisectrices</button>
+            <button type="button" class="btn" data-5="inc">Incentro (5.3)</button>
+            <button type="button" class="btn" data-snap="5">Paso: 0,5</button>
+          </div>
+        </div>
+        <div class="lab-grid">
+          <div class="svg-wrap"><div class="svg-box" id="svgBox5"></div><div class="svg-foot"><span>Desliza para experimentar</span><span class="zoom-grp" data-zlab="5"></span><span id="cur5">Cursor: (0,0; 0,0)</span></div></div>
+          <div class="lab-panel" id="panel5"></div>
+        </div>
+      </div>
+
+      <div class="cards-stack" id="exB5"></div>
+      <div class="box box-warn">
+        <h3>⚠️ Errores frecuentes de examen (Bloque 5)</h3>
+        <ul>
+          <li>Aplicar <span class="m">|c′−c|/√(a²+b²)</span> sin igualar primero <span class="m">a</span> y <span class="m">b</span>.</li>
+          <li>Olvidar desdoblar el valor absoluto en dos soluciones al hallar un parámetro <span class="m">k</span>.</li>
+        </ul>
+      </div>
+
+      <div class="sec-foot">
+        <button type="button" class="seq-btn" data-goto="b4">← Bloque anterior: 4. Distancias y Áreas</button>
+        <button type="button" class="seq-btn" data-goto="b6">Bloque siguiente: 6. Ángulos y Triángulos →</button>
+      </div>
+    </section>
+
+    <!-- ==================== BLOQUE 6 ==================== -->
+    <section class="sec hidden-block" id="b6">
+      <div class="sec-head">
+        <h2>6. Ángulo entre Rectas y Resolución de Triángulos</h2>
+        <span class="pill">Lab SVG 6 + 3 ejemplos</span>
+      </div>
+
+      <div class="box">
+        <h3>Fórmulas de ángulos</h3>
+        <p style="margin:0">Entre dos rectas (<span class="m">0° ≤ α ≤ 90°</span>): <span class="m">cos α = <span class="frac"><span class="num"><span class="abs"><span class="vec">n</span><sub>r</sub>·<span class="vec">n</span><sub>s</sub></span></span><span class="den">|<span class="vec">n</span><sub>r</sub>||<span class="vec">n</span><sub>s</sub>|</span></span></span> o <span class="m">tg α = <span class="abs"><span class="frac"><span class="num">m−m′</span><span class="den">1+mm′</span></span></span></span>. En un triángulo, usa vectores salientes del vértice <strong>sin valor absoluto</strong> para poder detectar ángulos obtusos (<span class="m">cos α &lt; 0</span>).</p>
+      </div>
+
+      <div class="lab" id="lab6">
+        <div class="lab-bar">
+          <span class="lab-title">Lab SVG 6 · Goniómetro y Clasificador de Triángulos</span>
+          <div class="lab-ctrls">
+            <button type="button" class="btn active" data-6="ang">Goniómetro</button>
+            <button type="button" class="btn" data-6="tri">Triángulo ABC</button>
+            <button type="button" class="btn" data-6p="ex61">Ej. 6.1</button>
+            <button type="button" class="btn" data-6p="ex62">Ej. 6.2</button>
+            <button type="button" class="btn" data-6p="ex63">Ej. 6.3</button>
+            <button type="button" class="btn" data-snap="6">Paso: 0,5</button>
+          </div>
+        </div>
+        <div class="lab-grid">
+          <div class="svg-wrap"><div class="svg-box" id="svgBox6"></div><div class="svg-foot"><span>Arrastra las rectas o vértices</span><span class="zoom-grp" data-zlab="6"></span><span id="cur6">Cursor: (0,0; 0,0)</span></div></div>
+          <div class="lab-panel" id="panel6"></div>
+        </div>
+      </div>
+
+      <div class="cards-stack" id="exB6"></div>
+      <div class="box box-warn">
+        <h3>⚠️ Errores frecuentes de examen (Bloque 6)</h3>
+        <ul>
+          <li>Poner valor absoluto en los ángulos interiores de un triángulo (oculta ángulos obtusos).</li>
+          <li>No multiplicar por 60 la parte decimal al convertir a <span class="m">° ′ ″</span>.</li>
+        </ul>
+      </div>
+
+      <div class="sec-foot">
+        <button type="button" class="seq-btn" data-goto="b5">← Bloque anterior: 5. Rectas y Bisectrices</button>
+        <button type="button" class="seq-btn" data-goto="b7">Bloque siguiente: 7. Problemas Comarca de Baza →</button>
+      </div>
+    </section>
+
+    <!-- ==================== BLOQUE 7 ==================== -->
+    <section class="sec hidden-block" id="b7">
+      <div class="sec-head">
+        <h2>7. Problemas Contextualizados · Comarca de Baza y Altiplano</h2>
+        <span class="pill">7 problemas reales + Lab SVG 7</span>
+      </div>
+
+      <div class="lab" id="lab7">
+        <div class="lab-bar">
+          <span class="lab-title">Lab SVG 7 · Escenarios Reales de la Comarca de Baza</span>
+          <div class="lab-ctrls"><button type="button" class="btn" data-snap="7">Paso: 0,5</button></div>
+        </div>
+        <div class="lab-sub">
+          <button type="button" class="btn active" data-7="ray">7.1 Cultura Íbera</button>
+          <button type="button" class="btn" data-7="drone">7.2 Sierra de Baza</button>
+          <button type="button" class="btn" data-7="pipe">7.3 Vega Baza–Caniles</button>
+          <button type="button" class="btn" data-7="antenna">7.4 Negratín</button>
+          <button type="button" class="btn" data-7="plot">7.5 Geoparque</button>
+          <button type="button" class="btn" data-7="fountain">7.6 Urbanismo Baza</button>
+          <button type="button" class="btn" data-7="bridge">7.7 Vía Verde</button>
+        </div>
+        <div class="lab-grid">
+          <div class="svg-wrap"><div class="svg-box" id="svgBox7"></div><div class="svg-foot"><span>Arrastra los puntos del escenario</span><span class="zoom-grp" data-zlab="7"></span><span id="cur7">Cursor: (0,0; 0,0)</span></div></div>
+          <div class="lab-panel" id="panel7"></div>
+        </div>
+      </div>
+
+      <div class="cards-stack" id="exB7"></div>
+
+      <div class="sec-foot">
+        <button type="button" class="seq-btn" data-goto="b6">← Bloque anterior: 6. Ángulos y Triángulos</button>
+        <button type="button" class="seq-btn" data-goto="b8">Bloque siguiente: 8. Autoevaluación y Entrenador →</button>
+      </div>
+    </section>
+
+    <!-- ==================== BLOQUE 8 ==================== -->
+    <section class="sec hidden-block" id="b8">
+      <div class="sec-head">
+        <h2>8. Autoevaluación, Entrenador, Fallos y Simulacro</h2>
+        <span class="pill">Progreso guardado automáticamente</span>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="btn active" data-tab="tab1">1. Actividades guiadas (7)</button>
+        <button type="button" class="btn" data-tab="tab2">2. Entrenador Infinito + Ficha PDF</button>
+        <button type="button" class="btn" data-tab="tab3">3. Encuentra el fallo (4)</button>
+        <button type="button" class="btn" data-tab="tab4">4. Simulacro de Examen</button>
+      </div>
+
+      <div class="tab-panel" id="tab1">
+        <div class="box box-info" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <span><strong>Marcador global:</strong> <span id="scoreTxt">0 / 7</span></span>
+          <span style="font-size:.82rem">Admite fracciones (<code>3/2</code>), decimales (<code>1,5</code> o <code>1.5</code>) y pares <code>(x,y)</code>.</span>
+        </div>
+        <div class="quiz-grid" id="quizGrid"></div>
+      </div>
+
+      <div class="tab-panel hidden" id="tab2">
+        <div class="box">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
+            <div class="q-in">
+              <label for="trCat"><strong>Categoría:</strong></label>
+              <select id="trCat">
+                <option value="mix">Aleatorio mixto (9 categorías)</option>
+                <option value="mid">1. Vector y punto medio</option>
+                <option value="gen">2. Ecuación general por dos puntos</option>
+                <option value="pos">3. Posición relativa de dos rectas</option>
+                <option value="dist">4. Distancia punto-recta</option>
+                <option value="ang">5. Ángulo entre dos rectas (°)</option>
+                <option value="sym">6. Simétrico de un punto respecto de una recta</option>
+                <option value="dpar">7. Distancia entre rectas paralelas</option>
+                <option value="area">8. Área de un triángulo</option>
+                <option value="bary">9. Baricentro de un triángulo</option>
+              </select>
+              <button type="button" class="btn btn-pri" id="trNewBtn">🎲 Nuevo ejercicio</button>
+              <button type="button" class="btn" id="sheetPdfBtn">🖨️ Generar ficha aleatoria (PDF)</button>
+            </div>
+            <div><strong>Aciertos:</strong> <span id="trSolved">0</span> | <strong>Racha:</strong> <span id="trStreak" style="color:var(--emerald)">0</span> 🔥</div>
+          </div>
+          <div class="enun" id="trPrompt"></div>
+          <div class="q-in" id="trInputs" style="margin:8px 0"></div>
+          <div class="ex-ctrls">
+            <button type="button" class="btn btn-pri" id="trCheckBtn">Comprobar</button>
+            <button type="button" class="btn" id="trStepBtn">Ver resolución paso a paso</button>
+          </div>
+          <div class="fb" id="trFb"></div>
+          <div class="st-box" id="trSteps" style="display:none;margin-top:8px"></div>
+        </div>
+      </div>
+
+      <div class="tab-panel hidden" id="tab3">
+        <div class="box box-info">Haz clic en el <strong>paso que contiene el error típico de examen</strong> en cada resolución.</div>
+        <div class="quiz-grid" id="bugGrid"></div>
+      </div>
+
+      <div class="tab-panel hidden" id="tab4">
+        <div class="box">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
+            <div><strong>Simulacro de Examen (5 ejercicios de categorías distintas · 2 pts cada uno)</strong></div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span class="pill" id="simTimer">⏱️ 00:00</span>
+              <button type="button" class="btn btn-pri" id="simStartBtn">▶ Iniciar / Nuevo simulacro</button>
+            </div>
+          </div>
+          <div id="simArea"><p style="margin:0;color:var(--muted)">Pulsa «Iniciar / Nuevo simulacro» para generar 5 ejercicios y obtener tu nota sobre 10. Las respuestas sin contestar o con formato no válido cuentan como incorrectas.</p></div>
+        </div>
+      </div>
+
+      <div class="lab" id="lab8">
+        <div class="lab-bar"><span class="lab-title">Lab SVG 8 · Visor Sincronizado</span></div>
+        <div class="lab-grid">
+          <div class="svg-wrap"><div class="svg-box" id="svgBox8"></div><div class="svg-foot"><span>Visor gráfico del ejercicio activo</span><span class="zoom-grp" data-zlab="8"></span><span id="cur8">Cursor: (0,0; 0,0)</span></div></div>
+          <div class="lab-panel" id="panel8"></div>
+        </div>
+      </div>
+
+      <div class="sec-foot">
+        <button type="button" class="seq-btn" data-goto="b7">← Bloque anterior: 7. Problemas Comarca de Baza</button>
+        <button type="button" class="seq-btn" data-goto="b0">Volver a 0. Introducción ↺</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Contenedor oculto para impresión de Ficha Aleatoria -->
+<div id="printSheet"></div>
+
+<script>
+"use strict";
+(function () {
+  /* =====================================================================
+     FASE 1: NAVEGACIÓN, MODO PIZARRA Y PERSISTENCIA (localStorage)
+     ===================================================================== */
+  const ORDER = ["b0", "b1", "b2", "b3", "b3b", "b4", "b5", "b6", "b7", "b8"];
+  const NAMES = {
+    b0: "0. Introducción y Formulario", b1: "1. Puntos y Vectores", b2: "2. Ecuaciones de la Recta",
+    b3: "3. Posiciones Relativas y Haces", b3b: "3B. Puntos Notables del Triángulo",
+    b4: "4. Distancias y Áreas", b5: "5. Distancia entre Rectas y Bisectrices",
+    b6: "6. Ángulos y Triángulos", b7: "7. Problemas Comarca de Baza", b8: "8. Autoevaluación y Entrenador"
+  };
+  const LS_KEY = "geo_analitica_1bach_v2";
+  const loadState = () => { try { return JSON.parse(localStorage.getItem(LS_KEY)) || {}; } catch (e) { return {}; } };
+  const saveState = patch => {
+    try { const s = Object.assign(loadState(), patch); localStorage.setItem(LS_KEY, JSON.stringify(s)); } catch (e) {}
+  };
+
+  let curBlock = "b0", viewMode = "single", autoStudy = false;
+  const checkedBlocks = new Set(loadState().checkedBlocks || []);
+  const labs = {};
+
+  function updateChecklistUI() {
+    document.querySelectorAll("[data-chk]").forEach(btn => {
+      btn.classList.toggle("done", checkedBlocks.has(btn.dataset.chk));
+    });
+    const pct = Math.round((checkedBlocks.size / ORDER.length) * 100);
+    document.getElementById("repTxt").textContent = `Repasados: ${checkedBlocks.size}/${ORDER.length}`;
+    document.getElementById("progFill").style.width = pct + "%";
+  }
+
+  function applyNav(doScroll) {
+    ORDER.forEach(id => {
+      const sec = document.getElementById(id);
+      if (sec) sec.classList.toggle("hidden-block", viewMode === "single" && id !== curBlock);
+    });
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.goto === curBlock));
+    document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b.dataset.view === viewMode));
+    const idx = ORDER.indexOf(curBlock);
+    document.getElementById("progressTitle").innerHTML = `<strong>${NAMES[curBlock] || ""}</strong>`;
+    document.getElementById("progressPill").textContent = `Bloque ${idx + 1} de ${ORDER.length}`;
+    document.getElementById("sidebar").classList.remove("open");
+
+    const mapLab = { b1: ["1a", "1b"], b2: ["2"], b3: ["3a"], b3b: ["3b"], b4: ["4"], b5: ["5"], b6: ["6"], b7: ["7"] };
+    (mapLab[curBlock] || []).forEach(k => { if (labs[k] && labs[k].draw) try { labs[k].draw(); } catch (e) {} });
+
+    if (doScroll) {
+      if (viewMode === "all") {
+        const el = document.getElementById(curBlock);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+  }
+
+  document.addEventListener("click", e => {
+    const chk = e.target.closest("[data-chk]");
+    if (chk) {
+      const id = chk.dataset.chk;
+      if (checkedBlocks.has(id)) checkedBlocks.delete(id); else checkedBlocks.add(id);
+      saveState({ checkedBlocks: [...checkedBlocks] });
+      updateChecklistUI();
+      return;
+    }
+
+    const go = e.target.closest("[data-goto]");
+    if (go && ORDER.includes(go.dataset.goto)) { curBlock = go.dataset.goto; applyNav(true); return; }
+
+    const vw = e.target.closest("[data-view]");
+    if (vw) { viewMode = vw.dataset.view; applyNav(false); return; }
+
+    if (e.target.closest("#mobileMenuBtn")) { document.getElementById("sidebar").classList.toggle("open"); return; }
+    if (e.target.closest("#boardModeBtn") || e.target.closest("#boardExitBtn")) {
+      document.body.classList.toggle("board-mode");
+      return;
+    }
+    if (e.target.closest("#printBtn")) {
+      document.body.classList.remove("print-sheet-mode");
+      window.print();
+      return;
+    }
+    if (e.target.closest("#studyBtn")) {
+      autoStudy = !autoStudy;
+      document.getElementById("studyBtn").classList.toggle("active", autoStudy);
+      document.getElementById("studyBadge").textContent = autoStudy ? "ON" : "OFF";
+      document.querySelectorAll(".step-item").forEach(el => el.classList.toggle("hidden", autoStudy));
+      return;
+    }
+
+    const stBtn = e.target.closest("[data-step-act]");
+    if (stBtn) {
+      const card = stBtn.closest(".ex-card");
+      const items = [...card.querySelectorAll(".step-item")];
+      const act = stBtn.dataset.stepAct;
+      if (act === "hide") items.forEach(x => x.classList.add("hidden"));
+      else if (act === "show") items.forEach(x => x.classList.remove("hidden"));
+      else { const first = items.find(x => x.classList.contains("hidden")); if (first) first.classList.remove("hidden"); }
+      return;
+    }
+
+    const gBtn = e.target.closest("[data-graph-lab]");
+    if (gBtn) {
+      const k = gBtn.dataset.graphLab, p = gBtn.dataset.graphPreset;
+      if (labs[k] && labs[k].setPreset) labs[k].setPreset(p);
+      const labEl = document.getElementById("lab" + k);
+      if (labEl) labEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+
+    const snBtn = e.target.closest("[data-snap]");
+    if (snBtn && labs[snBtn.dataset.snap]) { labs[snBtn.dataset.snap].board.toggleSnap(snBtn); }
+  });
+
+  updateChecklistUI();
+  applyNav(false);
+
+  /* =====================================================================
+     FASE 2: UTILIDADES MATEMÁTICAS, FORMATO LIMPIO Y FRACCIONES EXACTAS
+     ===================================================================== */
+  const M = {
+    m: s => `<span class="m">${s}</span>`,
+    fr: (a, b) => `<span class="frac"><span class="num">${a}</span><span class="den">${b}</span></span>`,
+    vec: s => `<span class="vec">${s}</span>`,
+    sq: s => `<span class="sqrt"><span class="rad">${s}</span></span>`,
+    abs: s => `<span class="abs">${s}</span>`,
+    sys: (l1, l2) => `<span class="sys"><span>${l1}</span><span>${l2}</span></span>`,
+    blk: s => `<div class="mb">${s}</div>`
+  };
+  const fmt = (n, d = 2) => (!isFinite(n) ? "—" : String(Math.abs(n) < 1e-9 ? 0 : Number(n.toFixed(d))).replace(".", ","));
+  const fmtFrac = val => {
+    if (!isFinite(val)) return "—";
+    if (Math.abs(val - Math.round(val)) < 1e-6) return String(Math.round(val));
+    for (let den = 2; den <= 20; den++) {
+      const num = Math.round(val * den);
+      if (Math.abs(val - num / den) < 1e-5) return `${num}/${den} (≈${fmt(val)})`;
+    }
+    return fmt(val);
+  };
+  const fmtEq = (a, b, c) => {
+    const terms = [];
+    const addT = (coef, v) => {
+      if (Math.abs(coef) < 1e-6) return;
+      const neg = coef < 0, av = Math.abs(coef);
+      const cStr = (v && Math.abs(av - 1) < 1e-6) ? "" : fmt(av);
+      if (terms.length === 0) terms.push((neg ? "−" : "") + cStr + v);
+      else terms.push((neg ? " − " : " + ") + cStr + v);
+    };
+    addT(a, "x"); addT(b, "y"); addT(c, "");
+    return (terms.length ? terms.join("") : "0") + " = 0";
+  };
+  const toDMS = deg => {
+    const d = Math.floor(deg + 1e-9), mf = (deg - d) * 60, m = Math.floor(mf + 1e-9), s = Math.max(0, (mf - m) * 60);
+    return `${d}° ${m}′ ${fmt(s, 2)}″`;
+  };
+  const parseNum = str => {
+    if (typeof str !== "string") return NaN;
+    const s = str.trim().replace(/[−–]/g, "-").replace(",", ".");
+    if (/^[+-]?\d+(\.\d+)?\/[+-]?\d+(\.\d+)?$/.test(s)) { const p = s.split("/").map(Number); return p[1] === 0 ? NaN : p[0] / p[1]; }
+    return s === "" ? NaN : Number(s);
+  };
+  const parsePair = str => {
+    if (typeof str !== "string") return null;
+    const clean = str.trim().replace(/[()]/g, "");
+    const parts = clean.includes(";") ? clean.split(";") : clean.split(",");
+    if (parts.length !== 2) return null;
+    const x = parseNum(parts[0]), y = parseNum(parts[1]);
+    return isFinite(x) && isFinite(y) ? [x, y] : null;
+  };
+
+  /* =====================================================================
+     FASE 3: MOTOR GRÁFICO SVG ISÓTROPO CON ZOOM Y CENTRADO
+     ===================================================================== */
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const svgEl = (tag, attrs = {}, txt = null) => {
+    const n = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    if (txt !== null) n.textContent = txt;
+    return n;
+  };
+
+  class SvgBoard {
+    constructor(boxId, curId, opts = {}) {
+      this.box = document.getElementById(boxId);
+      this.curEl = document.getElementById(curId);
+      this.W = 680; this.H = 440; this.snap = 0.5;
+      this.dragItems = []; this.activeDrag = null;
+      this.svg = svgEl("svg", { viewBox: "0 0 680 440", style: "width:100%;height:auto;aspect-ratio:17/11;touch-action:none;display:block;" });
+      this.box.innerHTML = "";
+      this.box.appendChild(this.svg);
+      this.setView(opts.xMin ?? -8, opts.xMax ?? 9, opts.yCenter ?? 0, true);
+      this._bind();
+    }
+    setView(xMin, xMax, yCenter = 0, saveDefault = true) {
+      if (saveDefault) this.defView = { xMin, xMax, yCenter };
+      this.xMin = xMin; this.xMax = xMax;
+      const spanX = xMax - xMin, spanY = spanX * (this.H / this.W);
+      this.yMin = yCenter - spanY / 2; this.yMax = yCenter + spanY / 2;
+      this.scale = this.W / spanX;
+    }
+    zoom(factor) {
+      const cx = (this.xMin + this.xMax) / 2, cy = (this.yMin + this.yMax) / 2;
+      const half = ((this.xMax - this.xMin) / 2) * factor;
+      if (half < 1.5 || half > 80) return;
+      this.setView(cx - half, cx + half, cy, false);
+    }
+    resetView() { if (this.defView) this.setView(this.defView.xMin, this.defView.xMax, this.defView.yCenter, false); }
+    toS(x, y) { return { x: (x - this.xMin) * this.scale, y: (this.yMax - y) * this.scale }; }
+    toW(sx, sy) { return { x: this.xMin + sx / this.scale, y: this.yMax - sy / this.scale }; }
+    _evtToSvg(e) {
+      const r = this.svg.getBoundingClientRect();
+      return { sx: ((e.clientX - r.left) / (r.width || 1)) * this.W, sy: ((e.clientY - r.top) / (r.height || 1)) * this.H };
+    }
+    _bind() {
+      this.svg.addEventListener("pointerdown", e => {
+        const { sx, sy } = this._evtToSvg(e);
+        let hit = null, best = 24;
+        for (const it of this.dragItems) {
+          const s = this.toS(it.x, it.y), d = Math.hypot(s.x - sx, s.y - sy);
+          if (d < best) { best = d; hit = it; }
+        }
+        if (hit) {
+          this.activeDrag = hit;
+          try { this.svg.setPointerCapture(e.pointerId); } catch (err) {}
+          e.preventDefault();
+        }
+      });
+      this.svg.addEventListener("pointermove", e => {
+        const { sx, sy } = this._evtToSvg(e), w = this.toW(sx, sy);
+        if (this.curEl) this.curEl.textContent = `Cursor: (${fmt(w.x, 1)}; ${fmt(w.y, 1)})`;
+        if (!this.activeDrag) return;
+        const nx = Math.round(w.x / this.snap) * this.snap, ny = Math.round(w.y / this.snap) * this.snap;
+        this.activeDrag.drag(nx, ny);
+      });
+      const end = () => { const was = this.activeDrag; this.activeDrag = null; if (was && this.onDragEnd) this.onDragEnd(); };
+      this.svg.addEventListener("pointerup", end);
+      this.svg.addEventListener("pointercancel", end);
+    }
+    toggleSnap(btn) { this.snap = this.snap === 0.5 ? 0.1 : 0.5; if (btn) btn.textContent = `Paso: ${fmt(this.snap, 1)}`; }
+    clear() {
+      while (this.svg.firstChild) this.svg.removeChild(this.svg.firstChild);
+      this.dragItems = [];
+      this.svg.appendChild(svgEl("rect", { width: this.W, height: this.H, fill: "#ffffff" }));
+    }
+    grid() {
+      const span = this.xMax - this.xMin, step = span > 40 ? 5 : (span > 22 ? 2 : 1);
+      const g = svgEl("g", { stroke: "#e2e8f0", "stroke-width": "1" });
+      for (let x = Math.ceil(this.xMin / step) * step; x <= this.xMax; x += step) { const sx = this.toS(x, 0).x; g.appendChild(svgEl("line", { x1: sx, y1: 0, x2: sx, y2: this.H })); }
+      for (let y = Math.ceil(this.yMin / step) * step; y <= this.yMax; y += step) { const sy = this.toS(0, y).y; g.appendChild(svgEl("line", { x1: 0, y1: sy, x2: this.W, y2: sy })); }
+      this.svg.appendChild(g);
+      const o = this.toS(0, 0), ax = svgEl("g", { stroke: "#64748b", "stroke-width": "1.6" });
+      ax.appendChild(svgEl("line", { x1: 0, y1: o.y, x2: this.W, y2: o.y }));
+      ax.appendChild(svgEl("line", { x1: o.x, y1: 0, x2: o.x, y2: this.H }));
+      this.svg.appendChild(ax);
+      const tk = svgEl("g", { fill: "#64748b", "font-size": "11", "font-family": "system-ui,sans-serif" });
+      for (let x = Math.ceil(this.xMin / step) * step; x <= this.xMax; x += step) {
+        if (x === 0) continue;
+        const sx = this.toS(x, 0).x;
+        if (sx > 14 && sx < this.W - 14) tk.appendChild(svgEl("text", { x: sx, y: Math.max(14, Math.min(this.H - 6, o.y + 14)), "text-anchor": "middle" }, String(x)));
+      }
+      for (let y = Math.ceil(this.yMin / step) * step; y <= this.yMax; y += step) {
+        if (y === 0) continue;
+        const sy = this.toS(0, y).y;
+        if (sy > 12 && sy < this.H - 12) tk.appendChild(svgEl("text", { x: Math.max(16, Math.min(this.W - 16, o.x - 7)), y: sy + 4, "text-anchor": "end" }, String(y)));
+      }
+      this.svg.appendChild(tk);
+    }
+    line(a, b, c, opts = {}) {
+      if (Math.hypot(a, b) < 1e-9) return;
+      let p1, p2;
+      if (Math.abs(b) > Math.abs(a)) {
+        p1 = this.toS(this.xMin - 2, (-a * (this.xMin - 2) - c) / b);
+        p2 = this.toS(this.xMax + 2, (-a * (this.xMax + 2) - c) / b);
+      } else {
+        p1 = this.toS((-b * (this.yMin - 2) - c) / a, this.yMin - 2);
+        p2 = this.toS((-b * (this.yMax + 2) - c) / a, this.yMax + 2);
+      }
+      const at = { x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, stroke: opts.color || "#1d4ed8", "stroke-width": opts.w || 2.2 };
+      if (opts.dash) at["stroke-dasharray"] = opts.dash;
+      this.svg.appendChild(svgEl("line", at));
+    }
+    segment(p1, p2, opts = {}) {
+      const s1 = this.toS(p1.x, p1.y), s2 = this.toS(p2.x, p2.y);
+      const at = { x1: s1.x, y1: s1.y, x2: s2.x, y2: s2.y, stroke: opts.color || "#0f172a", "stroke-width": opts.w || 2.2 };
+      if (opts.dash) at["stroke-dasharray"] = opts.dash;
+      this.svg.appendChild(svgEl("line", at));
+    }
+    vector(p1, p2, opts = {}) {
+      const s1 = this.toS(p1.x, p1.y), s2 = this.toS(p2.x, p2.y), col = opts.color || "#047857";
+      const at = { x1: s1.x, y1: s1.y, x2: s2.x, y2: s2.y, stroke: col, "stroke-width": opts.w || 2.6 };
+      if (opts.dash) at["stroke-dasharray"] = opts.dash;
+      this.svg.appendChild(svgEl("line", at));
+      const ang = Math.atan2(s2.y - s1.y, s2.x - s1.x), L = 10;
+      const x1 = s2.x - L * Math.cos(ang - 0.42), y1 = s2.y - L * Math.sin(ang - 0.42);
+      const x2 = s2.x - L * Math.cos(ang + 0.42), y2 = s2.y - L * Math.sin(ang + 0.42);
+      this.svg.appendChild(svgEl("polygon", { points: `${s2.x},${s2.y} ${x1},${y1} ${x2},${y2}`, fill: col }));
+    }
+    polygon(pts, opts = {}) {
+      const str = pts.map(p => { const s = this.toS(p.x, p.y); return `${s.x},${s.y}`; }).join(" ");
+      this.svg.appendChild(svgEl("polygon", { points: str, fill: opts.fill || "rgba(29,78,216,0.08)", stroke: opts.color || "#1d4ed8", "stroke-width": opts.w || 2 }));
+    }
+    circle(cx, cy, r, opts = {}) {
+      if (!isFinite(r) || r <= 0 || r > 400) return;
+      const s = this.toS(cx, cy);
+      const at = { cx: s.x, cy: s.y, r: r * this.scale, fill: opts.fill || "none", stroke: opts.color || "#047857", "stroke-width": opts.w || 1.8 };
+      if (opts.dash) at["stroke-dasharray"] = opts.dash;
+      this.svg.appendChild(svgEl("circle", at));
+    }
+    angleArc(v, a1, a2, r = 0.8, opts = {}) {
+      const s = this.toS(v.x, v.y), R = r * this.scale;
+      const p1 = { x: s.x + R * Math.cos(a1), y: s.y - R * Math.sin(a1) };
+      const p2 = { x: s.x + R * Math.cos(a2), y: s.y - R * Math.sin(a2) };
+      let diff = a2 - a1;
+      while (diff < -Math.PI) diff += 2 * Math.PI;
+      while (diff > Math.PI) diff -= 2 * Math.PI;
+      const d = `M ${p1.x} ${p1.y} A ${R} ${R} 0 0 ${diff >= 0 ? 0 : 1} ${p2.x} ${p2.y}`;
+      this.svg.appendChild(svgEl("path", { d, fill: "none", stroke: opts.color || "#b45309", "stroke-width": opts.w || 2 }));
+    }
+    text(x, y, str, opts = {}) {
+      const s = this.toS(x, y);
+      this.svg.appendChild(svgEl("text", { x: s.x + (opts.dx || 8), y: s.y + (opts.dy || -8), fill: opts.color || "#0f172a", "font-size": opts.size || 12, "font-weight": "700", "font-family": "system-ui,sans-serif" }, str));
+    }
+    point(x, y, label = "", opts = {}) {
+      const s = this.toS(x, y);
+      if (opts.drag) {
+        this.dragItems.push({ x, y, drag: opts.drag });
+        this.svg.appendChild(svgEl("circle", { cx: s.x, cy: s.y, r: 18, fill: "transparent", style: "cursor:grab" }));
+      }
+      this.svg.appendChild(svgEl("circle", { cx: s.x, cy: s.y, r: opts.r || 6, fill: opts.color || "#1d4ed8", stroke: "#ffffff", "stroke-width": "2" }));
+      if (label) this.text(x, y, `${label}(${fmt(x, 1)}, ${fmt(y, 1)})`, { color: opts.textColor || "#0f172a" });
+    }
+  }
+
+  /* =====================================================================
+     FASE 4: CONTENIDOS PEDAGÓGICOS (BLOQUES 0 A 7)
+     ===================================================================== */
+  function renderCard(item) {
+    const stepsHtml = [
+      item.read ? `<div class="step-item st-read"><strong>Paso 0 · Lectura y extracción de datos:</strong> ${item.read}</div>` : "",
+      item.strat ? `<div class="step-item st-strat"><strong>Estrategia:</strong> ${item.strat}</div>` : "",
+      ...item.steps.map((s, i) => `<div class="step-item st-box"><b>Paso ${i + 1}. ${s.t}:</b> ${s.c}</div>`),
+      `<div class="step-item st-sol">Solución final y comprobación: ${item.sol}</div>`
+    ].join("");
+    const loc = item.loc ? `<span class="loc-badge">${item.loc}</span>` : "";
+    const gBtn = item.graph ? `<button type="button" class="btn-graph" data-graph-lab="${item.graph.lab}" data-graph-preset="${item.graph.preset}">${item.graph.lab === "7" ? "Ver en Laboratorio 7" : "Ver en gráfico"}</button>` : "";
+    return `<article class="ex-card">
+      <div class="ex-head"><h3>${loc}${item.title}</h3>${gBtn}</div>
+      <div class="ex-body">
+        <div class="enun">${item.enun}</div>
+        <div class="ex-ctrls">
+          <button type="button" class="btn" data-step-act="hide">Ocultar pasos</button>
+          <button type="button" class="btn btn-pri" data-step-act="next">Siguiente paso</button>
+          <button type="button" class="btn" data-step-act="show">Mostrar todo</button>
+        </div>
+        <div class="steps-list">${stepsHtml}</div>
+      </div>
+    </article>`;
+  }
+
+  const DATA = {
+    formulas: [
+      ["Vector, módulo y escalar", `${M.m(`${M.vec("AB")} = (b<sub>1</sub>−a<sub>1</sub>, b<sub>2</sub>−a<sub>2</sub>)`)} · ${M.m(`|${M.vec("u")}| = ${M.sq("u<sub>1</sub><sup>2</sup>+u<sub>2</sub><sup>2</sup>")}`)}<br>${M.m(`${M.vec("u")}·${M.vec("v")} = u<sub>1</sub>v<sub>1</sub>+u<sub>2</sub>v<sub>2</sub>`)} · ${M.m(`${M.vec("u")}⊥${M.vec("v")} ⇔ ${M.vec("u")}·${M.vec("v")}=0`)}`],
+      ["Punto medio y simétrico", `${M.m(`M(${M.fr("a<sub>1</sub>+b<sub>1</sub>","2")}, ${M.fr("a<sub>2</sub>+b<sub>2</sub>","2")})`)}<br>${M.m("A′ = 2B − A")} (simétrico de A respecto a B)`],
+      ["Las 7 ecuaciones de la recta", `Vec: ${M.m("(x,y)=(a<sub>1</sub>,a<sub>2</sub>)+λ(d<sub>1</sub>,d<sub>2</sub>)")}<br>Cont: ${M.m(`${M.fr("x−a<sub>1</sub>","d<sub>1</sub>")}=${M.fr("y−a<sub>2</sub>","d<sub>2</sub>")}`)} · Gen: ${M.m("ax+by+c=0")}<br>Expl: ${M.m("y=mx+n")} · ${M.m(`${M.vec("n")}=(a,b), ${M.vec("d")}=(−b,a)`)}`],
+      ["Posiciones relativas", `Coinc: ${M.m(`${M.fr("a","a′")}=${M.fr("b","b′")}=${M.fr("c","c′")}`)} · Par: ${M.m(`${M.fr("a","a′")}=${M.fr("b","b′")}≠${M.fr("c","c′")}`)}<br>Sec: ${M.m(`${M.fr("a","a′")}≠${M.fr("b","b′")}`)} · Perp: ${M.m("aa′+bb′=0")}`],
+      ["Distancias y áreas", `${M.m(`d(P,r)=${M.fr(M.abs("ax<sub>0</sub>+by<sub>0</sub>+c"),M.sq("a<sup>2</sup>+b<sup>2</sup>"))}`)}<br>${M.m(`d(r,s)=${M.fr(M.abs("c′−c"),M.sq("a<sup>2</sup>+b<sup>2</sup>"))}`)} (iguales a, b)`],
+      ["Bisectrices", `${M.m(`${M.fr("ax+by+c",M.sq("a<sup>2</sup>+b<sup>2</sup>"))}=±${M.fr("a′x+b′y+c′",M.sq("a′<sup>2</sup>+b′<sup>2</sup>"))}`)}`],
+      ["Ángulos", `Rectas: ${M.m(`cos α=${M.fr(M.abs(`${M.vec("n")}<sub>r</sub>·${M.vec("n")}<sub>s</sub>`),`|${M.vec("n")}<sub>r</sub>||${M.vec("n")}<sub>s</sub>|`)}`)} · ${M.m(`tg α=${M.abs(M.fr("m−m′","1+mm′"))}`)}<br>Triángulos: <strong>sin valor absoluto</strong>.`],
+      ["Puntos notables", `G (medianas), O (mediatrices), H (alturas), I (bisectrices). Recta de Euler: ${M.m("G = (2O+H)/3")}.`]
+    ],
+
+    b1: [
+      {
+        title: "Ejemplo 1.1 · Vector AB, punto medio M y simétrico A′",
+        graph: { lab: "1b", preset: "mid" },
+        enun: `a) Dados ${M.m("A(5, −1)")} y ${M.m("B(−2, 4)")}, calcula el vector ${M.m(M.vec("AB"))}. b) Dados ${M.m("A(5, −1)")} y ${M.m("B(−2, 3)")}, calcula el punto medio ${M.m("M")} del segmento ${M.m("AB")} y el simétrico ${M.m("A′")} de ${M.m("A")} respecto de ${M.m("B")}.`,
+        strat: `Restar extremo menos origen (${M.m("B − A")}) protegiendo los negativos con paréntesis; usar la semisuma para ${M.m("M")} y ${M.m("A′ = 2B − A")} para el simétrico.`,
+        steps: [
+          { t: "Apartado a) Vector AB", c: `Aplicamos ${M.m(`${M.vec("AB")} = (b<sub>1</sub> − a<sub>1</sub>, b<sub>2</sub> − a<sub>2</sub>)`)}:${M.blk(`${M.vec("AB")} = (−2 − 5, 4 − (−1)) = (−7, 5)`)}` },
+          { t: "Apartado b) Punto medio M de A(5, −1) y B(−2, 3)", c: M.blk(`M = (${M.fr("5 + (−2)","2")}, ${M.fr("−1 + 3","2")}) = (${M.fr("3","2")}, 1)`) },
+          { t: "Simétrico A′ de A(5, −1) respecto de B(−2, 3)", c: M.blk(`x′ = 2·(−2) − 5 = −9   ;   y′ = 2·3 − (−1) = 7  ⇒  A′(−9, 7)`) }
+        ],
+        sol: `a) ${M.m(`${M.vec("AB")} = (−7, 5)`)}. b) ${M.m(`M(${M.fr("3","2")}, 1)`)} y ${M.m("A′(−9, 7)")} ✓`
+      },
+      {
+        title: "Ejemplo 1.2 · Hallar m para que tres puntos estén alineados",
+        graph: { lab: "1b", preset: "align" },
+        enun: `Calcula el valor de ${M.m("m")} para que ${M.m("P(1, 4)")}, ${M.m("Q(5, −2)")} y ${M.m("R(6, m)")} estén alineados.`,
+        strat: `Tres puntos están alineados si los vectores ${M.m(M.vec("PQ"))} y ${M.m(M.vec("PR"))} son proporcionales.`,
+        steps: [
+          { t: "Cálculo de los vectores PQ y PR", c: M.blk(`${M.vec("PQ")} = (4, −6)   ;   ${M.vec("PR")} = (5, m − 4)`) },
+          { t: "Proporcionalidad y producto en cruz", c: M.blk(`${M.fr("5","4")} = ${M.fr("m − 4","−6")}  ⇒  −30 = 4m − 16  ⇒  4m = −14  ⇒  m = −${M.fr("7","2")} = −3,5`) }
+        ],
+        sol: `${M.m(`m = −${M.fr("7","2")}`)} ✓`
+      },
+      {
+        title: "Ejemplo 1.3 · Cuarto vértice de un paralelogramo",
+        graph: { lab: "1b", preset: "para" },
+        enun: `Halla el cuarto vértice ${M.m("D(x, y)")} del paralelogramo de vértices consecutivos ${M.m("A(1, 0), B(6, 1), C(4, 3)")}.`,
+        strat: `En un paralelogramo ${M.m("ABCD")}, ${M.m(`${M.vec("AB")} = ${M.vec("DC")}`)}.`,
+        steps: [
+          { t: "Vectores AB y DC", c: M.blk(`${M.vec("AB")} = (5, 1)   ;   ${M.vec("DC")} = (4 − x, 3 − y)`) },
+          { t: "Igualación componente a componente", c: `${M.m("5 = 4 − x ⇒ x = −1")} ; ${M.m("1 = 3 − y ⇒ y = 2")}.` }
+        ],
+        sol: `${M.m("D(−1, 2)")} ✓`
+      }
+    ],
+
+    b2: [
+      {
+        title: "Ejemplo 2.1 · Las 7 ecuaciones por A(2, −5) con d = (−3, 7)",
+        graph: { lab: "2", preset: "ex21" },
+        enun: `Escribe las 7 ecuaciones de la recta que pasa por ${M.m("A(2, −5)")} con vector director ${M.m(`${M.vec("d")} = (−3, 7)`)}.`,
+        strat: `Partir de la vectorial e ir transformando paso a paso cuidando el signo de ${M.m("a<sub>2</sub> = −5")}.`,
+        steps: [
+          { t: "1. Vectorial, 2. Paramétricas y 3. Continua", c: `1. ${M.m("(x, y) = (2, −5) + λ(−3, 7)")}.<br>2. ${M.m(M.sys("x = 2 − 3λ", "y = −5 + 7λ"))}.<br>3. ${M.m(`${M.fr("x−2","−3")} = ${M.fr("y+5","7")}`)}.` },
+          { t: "4. Punto-Pendiente y 5. Normal", c: `4. ${M.m(`y + 5 = −${M.fr("7","3")}(x − 2)`)}.<br>5. ${M.m("7(x − 2) + 3(y + 5) = 0")}.` },
+          { t: "6. General y 7. Explícita", c: `6. ${M.m("7x + 3y + 1 = 0")}.<br>7. ${M.m(`y = −${M.fr("7","3")}x − ${M.fr("1","3")}`)}.` }
+        ],
+        sol: `General: ${M.m("7x + 3y + 1 = 0")} · Explícita: ${M.m(`y = −${M.fr("7","3")}x − ${M.fr("1","3")}`)} ✓`
+      },
+      {
+        title: "Ejemplo 2.2 · Paralela, perpendicular y mediatriz",
+        graph: { lab: "2", preset: "ex22" },
+        enun: `a) Paralela a ${M.m("r: 2x − y + 4 = 0")} por ${M.m("P(3, −5)")}. b) Perpendicular a ${M.m("r")} por ${M.m("Q(1, −2)")}. c) Mediatriz de ${M.m("A(4, 3)")}, ${M.m("B(−5, 7)")}.`,
+        strat: `Mismo normal para la paralela, normal como director para la perpendicular, y punto medio + vector normal ${M.m(M.vec("AB"))} para la mediatriz.`,
+        steps: [
+          { t: "a) Paralela por P(3, −5)", c: `${M.m("2(3) − (−5) + k = 0 ⇒ k = −11 ⇒ 2x − y − 11 = 0")}.` },
+          { t: "b) Perpendicular por Q(1, −2)", c: `${M.m(`${M.fr("x−1","2")} = ${M.fr("y+2","−1")} ⇒ x + 2y + 3 = 0`)}.` },
+          { t: "c) Mediatriz de AB", c: `${M.m(`M(−${M.fr("1","2")}, 5)`)} y ${M.m(`${M.vec("AB")} = (−9, 4)`)} ⇒ ${M.m("−9(x + 1/2) + 4(y − 5) = 0 ⇒ 18x − 8y + 49 = 0")}.` }
+        ],
+        sol: `a) ${M.m("2x − y − 11 = 0")} · b) ${M.m("x + 2y + 3 = 0")} · c) ${M.m("18x − 8y + 49 = 0")} ✓`
+      }
+    ],
+
+    b3: [
+      {
+        title: "Ejemplo 3.1 · Posición relativa y corte en paramétricas",
+        graph: { lab: "3a", preset: "perp" },
+        enun: `Estudia la posición relativa y halla el punto de corte de ${M.m(`r: ${M.sys("x = 1 − 3λ", "y = 2 + λ")}`)} y ${M.m(`s: ${M.sys("x = 2 + μ", "y = −5 + 3μ")}`)}.`,
+        strat: `Comprobar perpendicularidad con el producto escalar y resolver el sistema 2×2.`,
+        steps: [
+          { t: "Perpendicularidad", c: `${M.m("(−3)·1 + 1·3 = 0 ⇒ r ⊥ s")}.` },
+          { t: "Sistema 2×2", c: `${M.m("3λ + μ = −1")} y ${M.m("λ − 3μ = −7")} ⇒ ${M.m("λ = −1, μ = 2")}.` },
+          { t: "Punto de corte", c: `${M.m("x = 4, y = 1 ⇒ P(4, 1)")} ✓` }
+        ],
+        sol: `Secantes perpendiculares en ${M.m("P(4, 1)")}.`
+      },
+      {
+        title: "Ejemplo 3.2 · Posición relativa según el parámetro m",
+        enun: `Estudia según ${M.m("m")} la posición relativa de ${M.m("r: mx − (2m−2)y + 1 = 0")} y ${M.m("s: (8m−3)x + (2−10m)y − 1 = 0")}, y halla cuándo son perpendiculares.`,
+        strat: `Igualar ${M.m("a/a′ = b/b′")} para hallar los valores críticos y luego imponer ${M.m("aa′+bb′=0")}.`,
+        steps: [
+          { t: "Valores críticos", c: `${M.m("3m<sup>2</sup> − 10m + 3 = 0 ⇒ m<sub>1</sub> = 3, m<sub>2</sub> = 1/3")}.` },
+          { t: "Discusión", c: `${M.m("m=3")} ⇒ Paralelas; ${M.m("m=1/3")} ⇒ Coincidentes; resto ⇒ Secantes.` },
+          { t: "Perpendicularidad", c: `${M.m("28m<sup>2</sup> − 27m + 4 = 0 ⇒ m = (27 ± √281)/56")}.` }
+        ],
+        sol: `Paralelas (${M.m("m=3")}), coincidentes (${M.m("m=1/3")}), secantes (resto), perpendiculares si ${M.m(`m = ${M.fr(`27 ± ${M.sq("281")}`,"56")}`)}.`
+      },
+      {
+        title: "Ejemplo 3.3 · Simétrico de P(1, 1) respecto de r: y = 3x − 7",
+        graph: { lab: "3a", preset: "sym" },
+        enun: `Halla el simétrico ${M.m("P′")} de ${M.m("P(1, 1)")} respecto de ${M.m("r: y = 3x − 7")}.`,
+        strat: `1.º Perpendicular ${M.m("s")}; 2.º Proyección ${M.m("M = r ∩ s")}; 3.º ${M.m("P′ = 2M − P")}.`,
+        steps: [
+          { t: "Perpendicular s", c: `${M.m("s: x + 3y − 4 = 0")}.` },
+          { t: "Proyección M", c: `${M.m("x + 3(3x−7) − 4 = 0 ⇒ x = 5/2, y = 1/2 ⇒ M(5/2, 1/2)")}.` },
+          { t: "Simétrico P′", c: `${M.m("P′ = 2M − P = (4, 0)")}.` }
+        ],
+        sol: `${M.m("P′(4, 0)")} ✓`
+      },
+      {
+        title: "Ejemplo 3.4 · Haz secante y recta por A(3, 5)",
+        graph: { lab: "3a", preset: "hazA" },
+        enun: `Dado el haz de ${M.m("r: y = 2x − 3")} y ${M.m("s: y = 3x − 5")}, escribe su ecuación, halla el vértice ${M.m("V")} y la recta por ${M.m("A(3, 5)")}.`,
+        strat: `Escribir ${M.m("r + k·s = 0")}, hallar ${M.m("V")} y sustituir ${M.m("A")}.`,
+        steps: [
+          { t: "Haz y vértice V", c: `${M.m("(2x−y−3) + k(3x−y−5) = 0")} · ${M.m("V(2, 1)")}.` },
+          { t: "Recta por A(3, 5)", c: `${M.m("−2 − k = 0 ⇒ k = −2 ⇒ 4x − y − 7 = 0")}.` }
+        ],
+        sol: `Vértice ${M.m("V(2, 1)")} y recta ${M.m("4x − y − 7 = 0")} ✓`
+      }
+    ],
+
+    b3b: [
+      {
+        title: "Ejemplo 3B.1 · Triángulo completo: vértices, G, O, H y Recta de Euler",
+        enun: `Dado el triángulo limitado por ${M.m("2x+y−13=0")}, ${M.m("x−y−2=0")} e ${M.m("y+1=0")}, halla vértices, ${M.m("G, O, H")} y comprueba la Recta de Euler.`,
+        strat: `Sistemas para vértices, media para ${M.m("G")}, mediatrices para ${M.m("O")} y alturas para ${M.m("H")}.`,
+        steps: [
+          { t: "Vértices", c: `${M.m("A(5,3), B(7,−1), C(1,−1)")}.` },
+          { t: "Baricentro G", c: `${M.m(`G(${M.fr("13","3")}, ${M.fr("1","3")})`)}.` },
+          { t: "Circuncentro O", c: `Mediatrices ${M.m("x = 4")} y ${M.m("x + y = 4")} ⇒ ${M.m("O(4, 0)")}.` },
+          { t: "Ortocentro H y Euler", c: `Alturas ${M.m("x = 5")} y ${M.m("x + y = 6")} ⇒ ${M.m("H(5, 1)")}. Recta de Euler: ${M.m("y = x − 4")} ✓` }
+        ],
+        sol: `${M.m("A(5,3), B(7,−1), C(1,−1)")} · ${M.m(`G(${M.fr("13","3")}, ${M.fr("1","3")}), O(4,0), H(5,1)`)}.`
+      }
+    ],
+
+    b4: [
+      {
+        title: "Ejemplo 4.1 · Distancia entre P(2, −3) y Q(−4, 7)",
+        enun: `Calcula la distancia exacta y aproximada entre ${M.m("P(2, −3)")} y ${M.m("Q(−4, 7)")}.`,
+        strat: `Módulo del vector ${M.m(M.vec("PQ"))} y extracción de factores.`,
+        steps: [{ t: "Módulo", c: M.blk(`d(P,Q) = ${M.sq("(−6)<sup>2</sup>+10<sup>2</sup>")} = ${M.sq("136")} = 2${M.sq("34")} ≈ 11,66 u`) }],
+        sol: `${M.m(`2${M.sq("34")} ≈ 11,66 u`)}.`
+      },
+      {
+        title: "Ejemplo 4.2 · Distancia de P(−2, 0) a r: 3x + 2y + 2 = 0 (2 métodos)",
+        enun: `Calcula ${M.m("d(P, r)")} para ${M.m("P(−2, 0)")} y ${M.m("r: 3x + 2y + 2 = 0")} por fórmula directa y por método geométrico.`,
+        strat: `Verificar que ambos caminos conducen al mismo resultado racionalizado.`,
+        steps: [
+          { t: "Fórmula directa", c: M.blk(`d(P,r) = ${M.fr(M.abs("3(−2)+2(0)+2"), M.sq("13"))} = ${M.fr(`4${M.sq("13")}`, "13")}`) },
+          { t: "Proyección ortogonal Q", c: `Perpendicular ${M.m("2x − 3y + 4 = 0")} ⇒ ${M.m("Q(−14/13, 8/13)")} ⇒ ${M.m(`|${M.vec("PQ")}| = ${M.fr(`4${M.sq("13")}`,"13")}`)}.` }
+        ],
+        sol: `${M.m(`${M.fr(`4${M.sq("13")}`,"13")} ≈ 1,11 u`)} ✓`
+      },
+      {
+        title: "Ejemplo 4.3 · Problema completo del rombo",
+        enun: `Un rombo tiene vértice ${M.m("A(−3, 2)")}, un lado en ${M.m("r: 7x − 4y = 10")} y una diagonal en ${M.m("d: 5x − y + 4 = 0")}. Halla sus vértices y su área.`,
+        strat: `Diagonales perpendiculares que se cortan en su punto medio ${M.m("O")}.`,
+        steps: [
+          { t: "Diagonal d′ y centro O", c: `${M.m("d′: x + 5y − 7 = 0")} ⇒ ${M.m("O(−1/2, 3/2)")}.` },
+          { t: "Vértices B, C y D", c: `${M.m("B(−2, −6), C(2, 1), D(1, 9)")}.` },
+          { t: "Área", c: `${M.m(`(${M.sq("234")}·${M.sq("26")})/2 = 78/2 = 39 u<sup>2</sup>`)}.` }
+        ],
+        sol: `${M.m("B(−2,−6), C(2,1), D(1,9)")} · Área = ${M.m("39 u<sup>2</sup>")}.`
+      },
+      {
+        title: "Ejemplo 4.4 · Área de un paralelogramo",
+        enun: `Calcula el área del paralelogramo cuyos lados ${M.m("AB")} y ${M.m("AD")} están en ${M.m("r: x − 2y = 0")} y ${M.m("s: 3x + y = 0")}, siendo ${M.m("C(3, 5)")}.`,
+        strat: `Hallar ${M.m("A, B")}, base ${M.m("|AB|")} y altura ${M.m("d(C, r)")}.`,
+        steps: [
+          { t: "Vértices A y B", c: `${M.m("A(0,0)")}, paralela ${M.m("t: 3x + y − 14 = 0")} ⇒ ${M.m("B(4, 2)")}.` },
+          { t: "Base, altura y área", c: `${M.m(`b = 2${M.sq("5")}`)}, ${M.m(`h = 7/${M.sq("5")}`)} ⇒ ${M.m("Área = 14 u<sup>2</sup>")}.` }
+        ],
+        sol: `Área = ${M.m("14 u<sup>2</sup>")}.`
+      }
+    ],
+
+    b5: [
+      {
+        title: "Ejemplo 5.1 · Parámetro k para distancia entre paralelas",
+        enun: `Halla ${M.m("k")} para que la distancia entre ${M.m("r: 4x − 3y + k = 0")} y ${M.m("s: 4x − 3y + 2k − 1 = 0")} sea ${M.m("6 u")}.`,
+        strat: `Comprobar que ${M.m("a=4, b=−3")} coinciden y desdoblar el valor absoluto.`,
+        steps: [
+          { t: "Planteamiento", c: `${M.m("|k − 1|/5 = 6 ⇒ |k − 1| = 30")}.` },
+          { t: "Dos casos", c: `${M.m("k = 31")} y ${M.m("k = −29")}.` }
+        ],
+        sol: `${M.m("k = 31")} y ${M.m("k = −29")} ✓`
+      },
+      {
+        title: "Ejemplo 5.2 · Bisectrices y perpendicularidad",
+        enun: `Halla las bisectrices de ${M.m("r: 3x − 4y + 1 = 0")} y ${M.m("s: 12x − 5y = 0")} y comprueba que son perpendiculares.`,
+        strat: `Igualar distancias con ${M.m("±")} y verificar ${M.m(`${M.vec("n")}<sub>1</sub>·${M.vec("n")}<sub>2</sub> = 0`)}.`,
+        steps: [
+          { t: "Bisectrices", c: `${M.m("21x + 27y − 13 = 0")} y ${M.m("99x − 77y + 13 = 0")}.` },
+          { t: "Perpendicularidad", c: `${M.m("21·99 + 27·(−77) = 0 ⇒ b<sub>1</sub> ⊥ b<sub>2</sub>")} ✓` }
+        ],
+        sol: `${M.m("21x + 27y − 13 = 0")} y ${M.m("99x − 77y + 13 = 0")}.`
+      },
+      {
+        title: "Ejemplo 5.3 · Bisectrices interiores e incentro (aproximado)",
+        enun: `Calcula el incentro del triángulo ${M.m("A(2, 3), B(−1, 2), C(3, 0)")}.`,
+        strat: `Hallar las rectas de los lados, descartar las bisectrices exteriores y resolver el sistema.`,
+        steps: [
+          { t: "Rectas de los lados", c: `${M.m("r(AB): x − 3y + 7 = 0")}, ${M.m("s(AC): 3x + y − 9 = 0")}, ${M.m("t(BC): x + 2y − 3 = 0")}.` },
+          { t: "Bisectrices interiores", c: `En ${M.m("A")}: ${M.m("b<sub>A</sub>: 2x − y − 1 = 0")}. En ${M.m("B")} (aproximando ${M.m(`${M.sq("10")}≈3,2; ${M.sq("5")}≈2,2`)}): ${M.m("b<sub>B</sub>: −x − 13y + 25 = 0")}.` },
+          { t: "Corte", c: `${M.m("x = 38/27, y = 49/27")}. <em>Nota: es una solución aproximada al haber redondeado las raíces; el incentro exacto es irracional.</em>` }
+        ],
+        sol: `${M.m(`I ≈ (${M.fr("38","27")}, ${M.fr("49","27")}) ≈ (1,41; 1,81)`)}.`
+      }
+    ],
+
+    b6: [
+      {
+        title: "Ejemplo 6.1 · Ángulo por vectores normales y conversión a ° ′ ″",
+        graph: { lab: "6", preset: "ex61" },
+        enun: `Halla el ángulo entre ${M.m("r: −x + 2y + 4 = 0")} y ${M.m("s: 4x − 3y + 1 = 0")}.`,
+        strat: `Aplicar ${M.m("cos α")} con valor absoluto y convertir grados decimales a ${M.m("° ′ ″")}.`,
+        steps: [
+          { t: "Coseno", c: `${M.m(`cos α = 2/${M.sq("5")} ≈ 0,89443 ⇒ α = 26,56505°`)}.` },
+          { t: "Paso a ° ′ ″", c: `${M.m("26° 33′ 54,18″")}.` }
+        ],
+        sol: `${M.m("α = 26° 33′ 54,18″")}.`
+      },
+      {
+        title: "Ejemplo 6.2 · Ángulo mediante pendientes",
+        graph: { lab: "6", preset: "ex62" },
+        enun: `Calcula el ángulo entre ${M.m(`r: y + 3 = ${M.fr("1","2")}(x − 1)`)} y ${M.m("s: y = x + 2")}.`,
+        strat: `Aplicar ${M.m("tg α = |(m−m′)/(1+mm′)|")}.`,
+        steps: [{ t: "Tangente", c: `${M.m("tg α = 1/3 ⇒ α = 18° 26′ 5,82″")}.` }],
+        sol: `${M.m("α = 18° 26′ 5,82″")}.`
+      },
+      {
+        title: "Ejemplo 6.3 · Resolver y clasificar A(2, 0), B(1, 5), C(3, 3)",
+        graph: { lab: "6", preset: "ex63" },
+        enun: `Calcula lados y ángulos interiores del triángulo ${M.m("A(2,0), B(1,5), C(3,3)")} y clasifícalo.`,
+        strat: `Vectores salientes del mismo vértice <strong>sin valor absoluto</strong>.`,
+        steps: [
+          { t: "Lados", c: `${M.m(`|AB|=${M.sq("26")}, |AC|=${M.sq("10")}, |BC|=${M.sq("8")}`)} ⇒ Escaleno.` },
+          { t: "Ángulos", c: `${M.m("Â = 29°44′41,57″")}, ${M.m("B̂ = 33°41′24,24″")}, ${M.m("Ĉ = 116°33′54,18″")} (obtusángulo).` }
+        ],
+        sol: `<strong>Escaleno obtusángulo</strong> (suma ${M.m("180°")} ✓).`
+      }
+    ],
+
+    b7: [
+      {
+        loc: "Óptica · Baza", title: "Problema 7.1 · Rayo láser en el Centro de Interpretación de la Cultura Íbera", graph: { lab: "7", preset: "ray" },
+        enun: `<p>Sobre un tablero coordenado (${M.m("1 u = 1 m")}) con espejo en ${M.m("y = 0")}, un láser en ${M.m("P(1, 2)")} dispara con ángulo ${M.m("135°")} hacia un sensor en ${M.m("S(5, 2)")}.</p><ol type="a"><li>Halla el rayo incidente ${M.m("r")} y el punto de impacto ${M.m("I")}.</li><li>Calcula ${M.m("P′")}, el rayo reflejado ${M.m("s")} y comprueba si alcanza ${M.m("S")}.</li><li>Calcula el recorrido total en metros.</li></ol>`,
+        read: `${M.m("1 u = 1 m")} · Espejo ${M.m("y = 0")} · ${M.m("P(1,2)")} · ${M.m("m = −1")} · ${M.m("S(5,2)")}.`,
+        strat: `Punto-pendiente, corte con ${M.m("y=0")}, simetría axial y suma de distancias.`,
+        steps: [
+          { t: "a) Rayo r e impacto I", c: `${M.m("r: y = −x + 3")}, ${M.m("I(3, 0)")}.` },
+          { t: "b) Simétrico P′ y rayo s", c: `${M.m("P′(1, −2)")}, ${M.m("s: y = x − 3")} (pasa por ${M.m("S(5,2)")} ✓).` },
+          { t: "c) Recorrido", c: `${M.m(`4${M.sq("2")} ≈ 5,66 m`)}.` }
+        ],
+        sol: `a) ${M.m("y=−x+3, I(3,0)")}. b) ${M.m("P′(1,−2), y=x−3")}. c) ${M.m(`4${M.sq("2")} ≈ 5,66 m`)}.`
+      },
+      {
+        loc: "Aeronáutica · Sierra de Baza", title: "Problema 7.2 · Dron forestal con viento en la Sierra de Baza", graph: { lab: "7", preset: "drone" },
+        enun: `<p>Un dron despega desde Narváez ${M.m("A(−6, −3)")} (${M.m("1 u = 1 km")}) con velocidad propia ${M.m(`${M.vec("v")}=(4,1) km/min`)} y viento ${M.m(`${M.vec("w")}=(−1,3) km/min`)} durante ${M.m("2 min")}.</p><ol type="a"><li>Velocidad real ${M.m(M.vec("d"))}, rapidez y ecuación general.</li><li>Posición ${M.m("B")} a los 2 min, distancia y punto medio ${M.m("M")}.</li></ol>`,
+        read: `${M.m("1 u = 1 km")} · ${M.m("A(−6,−3)")} · ${M.m("t = 2 min")}.`,
+        strat: `Suma de vectores, continua a general y evaluación en ${M.m("t=2")}.`,
+        steps: [
+          { t: "a) Velocidad y recta", c: `${M.m(`${M.vec("d")}=(3,4)`)} (${M.m("5 km/min")}), ${M.m("4x − 3y + 15 = 0")}.` },
+          { t: "b) Posición B y M", c: `${M.m("B(0, 5)")}, ${M.m("10 km")}, ${M.m("M(−3, 1)")}.` }
+        ],
+        sol: `a) ${M.m("(3,4), 5 km/min, 4x−3y+15=0")}. b) ${M.m("B(0,5), 10 km, M(−3,1)")}.`
+      },
+      {
+        loc: "Ingeniería Civil · Vega Baza–Caniles", title: "Problema 7.3 · Acequia principal y camino de servicio", graph: { lab: "7", preset: "pipe" },
+        enun: `<p>En la Vega de Baza (${M.m("1 u = 100 m")}), una tubería sigue ${M.m("r: 3x − 4y + 12 = 0")} y un depósito está en ${M.m("P(3, −1)")}.</p><ol type="a"><li>Acometida perpendicular ${M.m("s")} y empalme ${M.m("Q")}.</li><li>Longitud mínima en metros.</li><li>Camino paralelo ${M.m("t")} por ${M.m("P")}.</li></ol>`,
+        read: `${M.m("1 u = 100 m")} · Longitud mínima ⇒ perpendicular.`,
+        strat: `Perpendicular, intersección, distancia punto-recta y paralela.`,
+        steps: [
+          { t: "a) Acometida y Q", c: `${M.m("s: 4x + 3y − 9 = 0")}, ${M.m("Q(0, 3)")}.` },
+          { t: "b) Longitud mínima", c: `${M.m("d(P,r) = 25/5 = 5 u = 500 m")}.` },
+          { t: "c) Camino t", c: `${M.m("t: 3x − 4y − 13 = 0")}.` }
+        ],
+        sol: `a) ${M.m("4x+3y−9=0, Q(0,3)")}. b) ${M.m("500 m")}. c) ${M.m("3x−4y−13=0")}.`
+      },
+      {
+        loc: "Telecomunicaciones · Embalse del Negratín", title: "Problema 7.4 · Antena equidistante en el Negratín", graph: { lab: "7", preset: "antenna" },
+        enun: `<p>Instalar una antena equidistante de ${M.m("A(3, 3)")} (Benamaurel), ${M.m("B(6, 2)")} (Cortes) y ${M.m("C(8, −2)")} (Zújar) (${M.m("1 u = 1 km")}).</p><ol type="a"><li>Mediatrices de ${M.m("AB")} y ${M.m("AC")} y circuncentro ${M.m("O")}.</li><li>Verifica que el radio es ${M.m("5 km")}.</li></ol>`,
+        read: `Equidistar de 3 puntos ⇒ circuncentro.`,
+        strat: `Dos mediatrices, sistema y comprobación de distancias.`,
+        steps: [
+          { t: "a) Mediatrices y O", c: `${M.m("3x − y − 11 = 0")} y ${M.m("x − y − 5 = 0")} ⇒ ${M.m("O(3, −2)")}.` },
+          { t: "b) Radio", c: `${M.m("d(O,A) = d(O,B) = d(O,C) = 5 km")} ✓` }
+        ],
+        sol: `Antena en ${M.m("O(3, −2)")} con cobertura de ${M.m("5 km")}.`
+      },
+      {
+        loc: "Topografía · Geoparque (Cúllar–Galera)", title: "Problema 7.5 · Parcela agrícola en el Geoparque", graph: { lab: "7", preset: "plot" },
+        enun: `<p>Parcela (${M.m("1 u = 10 m")}; ${M.m("1 u<sup>2</sup> = 100 m<sup>2</sup>")}) de vértices ${M.m("A(3, 3), B(6, 0), C(4, −4), D(0, 0)")}.</p><ol type="a"><li>Demuestra que es un trapecio rectángulo.</li><li>Perímetro en metros y área exacta en ${M.m("m<sup>2</sup>")}.</li></ol>`,
+        read: `${M.m("1 u = 10 m, 1 u<sup>2</sup> = 100 m<sup>2</sup>")}.`,
+        strat: `Paralelismo, perpendicularidad y área del trapecio.`,
+        steps: [
+          { t: "a) Demostración", c: `${M.m("AB ∥ DC")} y ${M.m(`${M.vec("AB")}·${M.vec("AD")} = 0 ⇒ AB ⊥ AD`)}.` },
+          { t: "b) Perímetro y área", c: `Perímetro ${M.m("≈ 186,14 m")}; Área = ${M.m("21 u<sup>2</sup> = 2 100 m<sup>2</sup>")}.` }
+        ],
+        sol: `Trapecio rectángulo · ${M.m("≈ 186,14 m")} · ${M.m("2 100 m<sup>2</sup>")}.`
+      },
+      {
+        loc: "Urbanismo · Baza", title: "Problema 7.6 · Fuente ornamental en el ensanche de Baza", graph: { lab: "7", preset: "fountain" },
+        enun: `<p>Avenidas ${M.m("r: 4x − 3y − 5 = 0")} y ${M.m("s: y − 1 = 0")} (${M.m("1 u = 100 m")}). Fuente equidistante sobre ${M.m("t: x + 3y − 10 = 0")}.</p><ol type="a"><li>Ángulo agudo del cruce.</li><li>Bisectrices y ubicaciones ${M.m("F<sub>1</sub>, F<sub>2</sub>")} con distancia a las avenidas.</li></ol>`,
+        read: `Equidistar de dos rectas ⇒ bisectrices.`,
+        strat: `Ángulo por normales, bisectrices y cortes con ${M.m("t")}.`,
+        steps: [
+          { t: "a) Ángulo", c: `${M.m("cos α = 3/5 ⇒ 53° 7′ 48,37″")}.` },
+          { t: "b) Ubicaciones", c: `${M.m("b<sub>1</sub>: x−2y=0 ⇒ F<sub>1</sub>(4,2)")} (100 m); ${M.m("b<sub>2</sub>: 2x+y−5=0 ⇒ F<sub>2</sub>(1,3)")} (200 m).` }
+        ],
+        sol: `a) ${M.m("53° 7′ 48,37″")}. b) ${M.m("F<sub>1</sub>(4,2)")} (100 m) y ${M.m("F<sub>2</sub>(1,3)")} (200 m).`
+      },
+      {
+        loc: "Arquitectura · Vía Verde de Baza", title: "Problema 7.7 · Pasarela atirantada sobre el río Baza", graph: { lab: "7", preset: "bridge" },
+        enun: `<p>Celosía (${M.m("1 u = 10 m, 1 u<sup>2</sup> = 100 m<sup>2</sup>")}) limitada por ${M.m("y = 0")}, ${M.m("r: x − 2y + 4 = 0")} y ${M.m("s: 3x − y − 3 = 0")}.</p><ol type="a"><li>Nodos y longitudes reales en metros.</li><li>Ángulos interiores y área real en ${M.m("m<sup>2</sup>")}.</li></ol>`,
+        read: `Ángulos interiores sin valor absoluto.`,
+        strat: `Intersecciones, módulos × 10, cosenos y área.`,
+        steps: [
+          { t: "a) Nodos y lados", c: `${M.m("A(−4,0), B(1,0), C(2,3)")}; ${M.m(`50 m, 30${M.sq("5")} m, 10${M.sq("10")} m`)}.` },
+          { t: "b) Ángulos y área", c: `${M.m("26°33′54,18″, 108°26′5,82″, 45°")}; Área = ${M.m("750 m<sup>2</sup>")}.` }
+        ],
+        sol: `${M.m("A(−4,0), B(1,0), C(2,3)")} · Área ${M.m("750 m<sup>2</sup>")}.`
+      }
+    ]
+  };
+
+  document.getElementById("formulaMaster").innerHTML = DATA.formulas.map(f => `<div class="card-mini"><strong>${f[0]}</strong>${f[1]}</div>`).join("");
+  [["exB1", "b1"], ["exB2", "b2"], ["exB3", "b3"], ["exB3b", "b3b"], ["exB4", "b4"], ["exB5", "b5"], ["exB6", "b6"], ["exB7", "b7"]].forEach(([elId, key]) => {
+    document.getElementById(elId).innerHTML = DATA[key].map(renderCard).join("");
+  });
+
+  // Conversor de 7 ecuaciones
+  const EQ7 = {
+    vec: ["1. Vectorial", "(x, y) = (2, −5) + λ(−3, 7)", "A(2,−5) y d=(−3,7)"],
+    par: ["2. Paramétricas", "x = 2 − 3λ ; y = −5 + 7λ", "A(2,−5) y d=(−3,7)"],
+    cont: ["3. Continua", "(x − 2)/(−3) = (y + 5)/7", "A(2,−5) y d=(−3,7)"],
+    pp: ["4. Punto-Pendiente", "y + 5 = (−7/3)(x − 2)", "A(2,−5) y m = −7/3"],
+    norm: ["5. Normal", "7(x − 2) + 3(y + 5) = 0", "A(2,−5) y n = (7, 3)"],
+    gen: ["6. General", "7x + 3y + 1 = 0", "n=(7,3) ⇒ d=(−3,7) y A(2,−5)"],
+    expl: ["7. Explícita", "y = (−7/3)x − 1/3", "m = −7/3 ⇒ d=(3,−7) y A(2,−5)"]
+  };
+  const cf = document.getElementById("convFrom"), ct = document.getElementById("convTo"), co = document.getElementById("convOut");
+  for (const [k, v] of Object.entries(EQ7)) { cf.add(new Option(v[0], k)); ct.add(new Option(v[0], k)); }
+  cf.value = "gen"; ct.value = "par";
+  const updConv = () => {
+    const a = EQ7[cf.value], b = EQ7[ct.value];
+    co.innerHTML = cf.value === ct.value ? `<strong>Misma ecuación:</strong> ${M.m(a[1])}` : `<strong>1. Extrae de ${a[0]}:</strong> ${a[2]}.<br><strong>2. Sustituye en ${b[0]}:</strong> ${M.m(a[1])} ⇒ ${M.m(b[1])}.`;
+  };
+  cf.addEventListener("change", updConv); ct.addEventListener("change", updConv); updConv();
+
+  /* =====================================================================
+     FASE 5: LOS 10 LABORATORIOS SVG + CONTROLES DE ZOOM
+     ===================================================================== */
+  // 1A
+  try {
+    const st = { mode: "para", u: { x: 3, y: 2 }, v: { x: -1, y: 4 } };
+    const b = new SvgBoard("svgBox1a", "cur1a", { xMin: -7, xMax: 10, yCenter: 2 });
+    const panel = document.getElementById("panel1a");
+    const draw = () => {
+      b.clear(); b.grid();
+      const O = { x: 0, y: 0 }, U = st.u, V = st.v;
+      const S = { x: U.x + V.x, y: U.y + V.y }, D = { x: U.x - V.x, y: U.y - V.y }, nV = { x: -V.x, y: -V.y };
+      b.vector(O, U, { color: "#1d4ed8" }); b.vector(O, V, { color: "#047857" });
+      if (st.mode === "para") {
+        b.segment(U, S, { color: "#94a3b8", dash: "5,4" }); b.segment(V, S, { color: "#94a3b8", dash: "5,4" });
+        b.vector(O, S, { color: "#be123c", w: 3 }); b.point(S.x, S.y, "u+v", { color: "#be123c", r: 5 });
+      } else if (st.mode === "poly") {
+        b.vector(U, S, { color: "#047857", dash: "5,4" }); b.vector(O, S, { color: "#be123c", w: 3 });
+        b.point(S.x, S.y, "u+v", { color: "#be123c", r: 5 });
+      } else if (st.mode === "subopp") {
+        b.vector(O, nV, { color: "#b45309", dash: "5,4" }); b.segment(U, D, { color: "#94a3b8", dash: "5,4" });
+        b.segment(nV, D, { color: "#94a3b8", dash: "5,4" }); b.vector(O, D, { color: "#be123c", w: 3 });
+        b.point(D.x, D.y, "u−v", { color: "#be123c", r: 5 });
+      } else {
+        b.vector(V, U, { color: "#be123c", w: 3 }); b.vector(O, D, { color: "#be123c", dash: "4,4", w: 2 });
+      }
+      b.point(U.x, U.y, "u", { color: "#1d4ed8", drag: (x, y) => { st.u = { x, y }; draw(); } });
+      b.point(V.x, V.y, "v", { color: "#047857", drag: (x, y) => { st.v = { x, y }; draw(); } });
+      const isSum = st.mode === "para" || st.mode === "poly", rx = isSum ? S.x : D.x, ry = isSum ? S.y : D.y;
+      panel.innerHTML = `<div class="p-row" style="color:#1d4ed8"><strong>u:</strong> (${fmt(U.x)}, ${fmt(U.y)}) · |u| = ${fmt(Math.hypot(U.x, U.y))}</div>
+        <div class="p-row" style="color:#047857"><strong>v:</strong> (${fmt(V.x)}, ${fmt(V.y)}) · |v| = ${fmt(Math.hypot(V.x, V.y))}</div>
+        <div class="p-row" style="color:#be123c"><strong>${isSum ? "u + v" : "u − v"}:</strong> (${fmt(rx)}, ${fmt(ry)}) · |R| = ${fmt(Math.hypot(rx, ry))}</div>
+        <div class="p-row"><strong>Producto escalar u·v:</strong> ${fmt(U.x * V.x + U.y * V.y)}</div>`;
+    };
+    labs["1a"] = { st, board: b, draw };
+    document.querySelectorAll("[data-1a]").forEach(btn => btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-1a]").forEach(x => x.classList.remove("active"));
+      btn.classList.add("active"); st.mode = btn.dataset["1a"]; draw();
+    }));
+    draw();
+  } catch (e) { console.error("1A:", e); }
+
+  // 1B
+  try {
+    const st = { mode: "mid", A: { x: 5, y: -1 }, B: { x: -2, y: 3 }, C: { x: 4, y: 3 } };
+    const b = new SvgBoard("svgBox1b", "cur1b", { xMin: -11, xMax: 8, yCenter: 3 });
+    const panel = document.getElementById("panel1b");
+    const draw = () => {
+      b.clear(); b.grid();
+      const { A, B, C } = st;
+      if (st.mode === "mid") {
+        const Mpt = { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 }, Ap = { x: 2 * B.x - A.x, y: 2 * B.y - A.y };
+        b.segment(A, Ap, { color: "#94a3b8", dash: "5,4" }); b.vector(A, B, { color: "#1d4ed8" });
+        b.point(Mpt.x, Mpt.y, "M", { color: "#047857", r: 5 }); b.point(Ap.x, Ap.y, "A′", { color: "#be123c", r: 5.5 });
+        b.point(A.x, A.y, "A", { drag: (x, y) => { st.A = { x, y }; draw(); } });
+        b.point(B.x, B.y, "B", { color: "#1d4ed8", drag: (x, y) => { st.B = { x, y }; draw(); } });
+        panel.innerHTML = `<div class="p-row"><strong>AB:</strong> (${fmt(B.x - A.x)}, ${fmt(B.y - A.y)})</div>
+          <div class="p-row" style="color:#047857"><strong>Punto medio M:</strong> (${fmtFrac(Mpt.x)}, ${fmtFrac(Mpt.y)})</div>
+          <div class="p-row" style="color:#be123c"><strong>Simétrico A′:</strong> (${fmt(Ap.x)}, ${fmt(Ap.y)})</div>`;
+      } else if (st.mode === "align") {
+        const det = (B.x - A.x) * (C.y - A.y) - (B.y - A.y) * (C.x - A.x), ok = Math.abs(det) < 1e-6;
+        b.vector(A, B, { color: "#1d4ed8" }); b.vector(A, C, { color: "#047857" });
+        b.point(A.x, A.y, "P", { drag: (x, y) => { st.A = { x, y }; draw(); } });
+        b.point(B.x, B.y, "Q", { color: "#1d4ed8", drag: (x, y) => { st.B = { x, y }; draw(); } });
+        b.point(C.x, C.y, "R", { color: "#047857", drag: (x, y) => { st.C = { x, y }; draw(); } });
+        panel.innerHTML = `<div class="p-row" style="color:${ok ? "#047857" : "#be123c"}"><strong>${ok ? "✓ Puntos alineados" : "✗ NO alineados"}</strong><br>Producto cruzado = ${fmt(det)}</div>`;
+      } else {
+        const D = { x: C.x - (B.x - A.x), y: C.y - (B.y - A.y) };
+        b.polygon([A, B, C, D]); b.point(D.x, D.y, "D", { color: "#be123c", r: 5.5 });
+        b.point(A.x, A.y, "A", { drag: (x, y) => { st.A = { x, y }; draw(); } });
+        b.point(B.x, B.y, "B", { color: "#1d4ed8", drag: (x, y) => { st.B = { x, y }; draw(); } });
+        b.point(C.x, C.y, "C", { color: "#047857", drag: (x, y) => { st.C = { x, y }; draw(); } });
+        panel.innerHTML = `<div class="p-row" style="color:#be123c"><strong>4.º vértice D:</strong> (${fmt(D.x)}, ${fmt(D.y)})</div>`;
+      }
+    };
+    const setPreset = p => {
+      st.mode = p;
+      document.querySelectorAll("[data-1b]").forEach(x => x.classList.toggle("active", x.dataset["1b"] === p));
+      if (p === "mid") { st.A = { x: 5, y: -1 }; st.B = { x: -2, y: 3 }; b.setView(-11, 8, 3); }
+      else if (p === "align") { st.A = { x: 1, y: 4 }; st.B = { x: 5, y: -2 }; st.C = { x: 6, y: -3.5 }; b.setView(-2, 10, 0); }
+      else { st.A = { x: 1, y: 0 }; st.B = { x: 6, y: 1 }; st.C = { x: 4, y: 3 }; b.setView(-3, 9, 1.5); }
+      draw();
+    };
+    labs["1b"] = { st, board: b, draw, setPreset };
+    document.querySelectorAll("[data-1b]").forEach(btn => btn.addEventListener("click", () => setPreset(btn.dataset["1b"])));
+    setPreset("mid");
+  } catch (e) { console.error("1B:", e); }
+
+  // 2 (con fmtEq limpio)
+  try {
+    const st = { A: { x: 2, y: -5 }, B: { x: -1, y: 2 }, P: { x: 3, y: 1 } };
+    const b = new SvgBoard("svgBox2", "cur2", { xMin: -8, xMax: 9, yCenter: -1 });
+    const panel = document.getElementById("panel2");
+    const draw = () => {
+      b.clear(); b.grid();
+      const { A, B, P } = st, dx = B.x - A.x, dy = B.y - A.y, a = dy, bb = -dx, c = -(a * A.x + bb * A.y);
+      b.line(a, bb, c, { color: "#1d4ed8", w: 2.5 }); b.vector(A, B, { color: "#047857" });
+      if (document.getElementById("c2Par").checked) b.line(a, bb, -(a * P.x + bb * P.y), { color: "#047857", dash: "6,4" });
+      if (document.getElementById("c2Perp").checked) b.line(-bb, a, -(-bb * P.x + a * P.y), { color: "#be123c", dash: "4,4" });
+      if (document.getElementById("c2Med").checked) {
+        const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
+        b.line(dx, dy, -(dx * mx + dy * my), { color: "#6d28d9", w: 2.3 });
+        b.point(mx, my, "M", { color: "#6d28d9", r: 4.5 });
+      }
+      b.point(A.x, A.y, "A", { drag: (x, y) => { st.A = { x, y }; draw(); } });
+      b.point(B.x, B.y, "B", { color: "#047857", drag: (x, y) => { st.B = { x, y }; draw(); } });
+      b.point(P.x, P.y, "P", { color: "#be123c", drag: (x, y) => { st.P = { x, y }; draw(); } });
+      const mVal = Math.abs(dx) > 1e-6 ? dy / dx : NaN, nVal = isFinite(mVal) ? A.y - mVal * A.x : NaN;
+      const explStr = isFinite(mVal) ? `y = ${fmtFrac(mVal)}x ${nVal >= 0 ? "+ " + fmt(nVal) : "− " + fmt(-nVal)}` : `x = ${fmt(A.x)} (vertical)`;
+      panel.innerHTML = `<div class="p-row"><strong>Vectorial:</strong> (x,y)=(${fmt(A.x)}, ${fmt(A.y)})+λ(${fmt(dx)}, ${fmt(dy)})</div>
+        <div class="p-row"><strong>Paramétricas:</strong> x=${fmt(A.x)}${dx >= 0 ? "+" : ""}${fmt(dx)}λ ; y=${fmt(A.y)}${dy >= 0 ? "+" : ""}${fmt(dy)}λ</div>
+        <div class="p-row"><strong>Continua:</strong> (x${A.x >= 0 ? "−" + fmt(A.x) : "+" + fmt(-A.x)})/${fmt(dx)} = (y${A.y >= 0 ? "−" + fmt(A.y) : "+" + fmt(-A.y)})/${fmt(dy)}</div>
+        <div class="p-row"><strong>General:</strong> ${fmtEq(a, bb, c)}</div>
+        <div class="p-row"><strong>Explícita:</strong> ${explStr}</div>`;
+    };
+    const setPreset = p => {
+      if (p === "ex21") { st.A = { x: 2, y: -5 }; st.B = { x: -1, y: 2 }; document.getElementById("c2Med").checked = false; b.setView(-8, 9, -1); }
+      else if (p === "ex22") { st.A = { x: 4, y: 3 }; st.B = { x: -5, y: 7 }; document.getElementById("c2Med").checked = true; b.setView(-9, 8, 5); }
+      else { st.A = { x: -2, y: 0 }; st.B = { x: -2, y: 5 }; document.getElementById("c2Med").checked = false; b.setView(-8, 6, 2); }
+      draw();
+    };
+    labs["2"] = { st, board: b, draw, setPreset };
+    ["c2Par", "c2Perp", "c2Med"].forEach(id => document.getElementById(id).addEventListener("change", draw));
+    document.querySelectorAll("[data-2p]").forEach(btn => btn.addEventListener("click", () => setPreset(btn.dataset["2p"])));
+    setPreset("ex21");
+  } catch (e) { console.error("2:", e); }
+
+  // 3A (con fmtEq limpio)
+  try {
+    const st = { mode: "pos", r1: { x: 1, y: 2 }, r2: { x: 4, y: 1 }, s1: { x: 3, y: -2 }, s2: { x: 4, y: 1 }, P: { x: 1, y: 1 }, k: -2 };
+    const b = new SvgBoard("svgBox3a", "cur3a", { xMin: -3, xMax: 9, yCenter: 1 });
+    const panel = document.getElementById("panel3a");
+    const draw = () => {
+      b.clear(); b.grid();
+      if (st.mode === "pos") {
+        const a1 = st.r2.y - st.r1.y, b1 = -(st.r2.x - st.r1.x), c1 = -(a1 * st.r1.x + b1 * st.r1.y);
+        const a2 = st.s2.y - st.s1.y, b2 = -(st.s2.x - st.s1.x), c2 = -(a2 * st.s1.x + b2 * st.s1.y);
+        b.line(a1, b1, c1, { color: "#1d4ed8" }); b.line(a2, b2, c2, { color: "#be123c" });
+        const det = a1 * b2 - b1 * a2;
+        let msg = "Paralelas (∥)";
+        if (Math.abs(det) > 1e-6) {
+          const ix = (b1 * c2 - b2 * c1) / det, iy = (a2 * c1 - a1 * c2) / det;
+          b.point(ix, iy, "I", { color: "#047857", r: 5.5 });
+          msg = `${Math.abs(a1 * a2 + b1 * b2) < 1e-6 ? "Perpendiculares (⊥)" : "Secantes"} en (${fmt(ix)}, ${fmt(iy)})`;
+        }
+        b.point(st.r1.x, st.r1.y, "R1", { color: "#1d4ed8", drag: (x, y) => { st.r1 = { x, y }; draw(); } });
+        b.point(st.r2.x, st.r2.y, "R2", { color: "#1d4ed8", drag: (x, y) => { st.r2 = { x, y }; draw(); } });
+        b.point(st.s1.x, st.s1.y, "S1", { color: "#be123c", drag: (x, y) => { st.s1 = { x, y }; draw(); } });
+        b.point(st.s2.x, st.s2.y, "S2", { color: "#be123c", drag: (x, y) => { st.s2 = { x, y }; draw(); } });
+        panel.innerHTML = `<div class="p-row"><strong>Posición:</strong> ${msg}</div>`;
+      } else if (st.mode === "sym") {
+        const P = st.P, a = 3, bb = -1, c = -7;
+        b.line(a, bb, c, { color: "#1d4ed8", w: 2.5 });
+        const t = (a * P.x + bb * P.y + c) / (a * a + bb * bb);
+        const Mpt = { x: P.x - a * t, y: P.y - bb * t }, Pp = { x: P.x - 2 * a * t, y: P.y - 2 * bb * t };
+        b.segment(P, Pp, { color: "#94a3b8", dash: "5,4" });
+        b.point(Mpt.x, Mpt.y, "M", { color: "#047857", r: 5 }); b.point(Pp.x, Pp.y, "P′", { color: "#be123c", r: 5.5 });
+        b.point(P.x, P.y, "P", { drag: (x, y) => { st.P = { x, y }; draw(); } });
+        panel.innerHTML = `<div class="p-row"><strong>Recta r:</strong> y = 3x − 7</div><div class="p-row" style="color:#be123c"><strong>Simétrico P′:</strong> (${fmt(Pp.x)}, ${fmt(Pp.y)})</div>`;
+      } else if (st.mode === "haz") {
+        b.line(2, -1, -3, { color: "#1d4ed8" }); b.line(3, -1, -5, { color: "#047857" });
+        b.line(2 + 3 * st.k, -1 - st.k, -3 - 5 * st.k, { color: "#be123c", w: 2.8 });
+        b.point(2, 1, "V", { color: "#0f172a", r: 5.5 }); b.point(3, 5, "A", { color: "#b45309", r: 5.5 });
+        panel.innerHTML = `<div class="slider-box"><span>k = <strong>${fmt(st.k, 1)}</strong></span><input type="range" id="sl3k" min="-5" max="5" step="0.5" value="${st.k}"></div>
+          <div class="p-row" style="color:#be123c"><strong>Recta del haz:</strong> ${fmtEq(2 + 3 * st.k, -1 - st.k, -3 - 5 * st.k)}</div>`;
+        document.getElementById("sl3k").addEventListener("input", e => { st.k = parseFloat(e.target.value); draw(); });
+      } else {
+        b.line(2, -1, 0, { color: "#1d4ed8", dash: "5,4" }); b.line(2, -1, st.k, { color: "#be123c", w: 2.8 });
+        panel.innerHTML = `<div class="slider-box"><span>k = <strong>${fmt(st.k, 1)}</strong></span><input type="range" id="sl3p" min="-8" max="8" step="0.5" value="${st.k}"></div>
+          <div class="p-row" style="color:#be123c"><strong>Haz paralelo:</strong> ${fmtEq(2, -1, st.k)}</div>`;
+        document.getElementById("sl3p").addEventListener("input", e => { st.k = parseFloat(e.target.value); draw(); });
+      }
+    };
+    const setMode = m => { st.mode = m; document.querySelectorAll("[data-3a]").forEach(x => x.classList.toggle("active", x.dataset["3a"] === m)); draw(); };
+    const setPreset = p => {
+      if (p === "perp") { st.r1 = { x: 1, y: 2 }; st.r2 = { x: 4, y: 1 }; st.s1 = { x: 3, y: -2 }; st.s2 = { x: 4, y: 1 }; b.setView(-3, 9, 1); setMode("pos"); }
+      else if (p === "sym") { st.P = { x: 1, y: 1 }; b.setView(-2, 8, 1); setMode("sym"); }
+      else { st.k = -2; b.setView(-3, 8, 2.5); setMode("haz"); }
+    };
+    labs["3a"] = { st, board: b, draw, setPreset };
+    document.querySelectorAll("[data-3a]").forEach(btn => btn.addEventListener("click", () => setMode(btn.dataset["3a"])));
+    document.querySelectorAll("[data-3ap]").forEach(btn => btn.addEventListener("click", () => setPreset(btn.dataset["3ap"])));
+    setPreset("perp");
+  } catch (e) { console.error("3A:", e); }
+
+  // 3B (con fracciones exactas fmtFrac)
+  try {
+    const st = { A: { x: 5, y: 3 }, B: { x: 7, y: -1 }, C: { x: 1, y: -1 } };
+    const b = new SvgBoard("svgBox3b", "cur3b", { xMin: -2, xMax: 10, yCenter: 1 });
+    const panel = document.getElementById("panel3b");
+    const draw = () => {
+      b.clear(); b.grid();
+      const { A, B, C } = st;
+      b.polygon([A, B, C]);
+      const G = { x: (A.x + B.x + C.x) / 3, y: (A.y + B.y + C.y) / 3 };
+      const D = 2 * (A.x * (B.y - C.y) + B.x * (C.y - A.y) + C.x * (A.y - B.y));
+      const a2 = A.x * A.x + A.y * A.y, b2 = B.x * B.x + B.y * B.y, c2 = C.x * C.x + C.y * C.y;
+      const O = Math.abs(D) > 1e-6 ? { x: (a2 * (B.y - C.y) + b2 * (C.y - A.y) + c2 * (A.y - B.y)) / D, y: (a2 * (C.x - B.x) + b2 * (A.x - C.x) + c2 * (B.x - A.x)) / D } : { x: 0, y: 0 };
+      const H = { x: A.x + B.x + C.x - 2 * O.x, y: A.y + B.y + C.y - 2 * O.y };
+      const la = Math.hypot(B.x - C.x, B.y - C.y), lb = Math.hypot(A.x - C.x, A.y - C.y), lc = Math.hypot(A.x - B.x, A.y - B.y), per = la + lb + lc || 1;
+      const I = { x: (la * A.x + lb * B.x + lc * C.x) / per, y: (la * A.y + lb * B.y + lc * C.y) / per };
+      const R = Math.hypot(O.x - A.x, O.y - A.y), rIn = Math.abs(D) / (2 * per);
+      if (document.getElementById("c3bG").checked) {
+        b.segment(A, { x: (B.x + C.x) / 2, y: (B.y + C.y) / 2 }, { color: "#1d4ed8", dash: "4,3", w: 1.5 });
+        b.segment(B, { x: (A.x + C.x) / 2, y: (A.y + C.y) / 2 }, { color: "#1d4ed8", dash: "4,3", w: 1.5 });
+        b.segment(C, { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 }, { color: "#1d4ed8", dash: "4,3", w: 1.5 });
+        b.point(G.x, G.y, "G", { color: "#1d4ed8", r: 5 });
+      }
+      if (document.getElementById("c3bO").checked && Math.abs(D) > 1e-6) { b.circle(O.x, O.y, R, { color: "#047857", dash: "5,4" }); b.point(O.x, O.y, "O", { color: "#047857", r: 5 }); }
+      if (document.getElementById("c3bH").checked && Math.abs(D) > 1e-6) { b.segment(A, H, { color: "#be123c", dash: "4,3", w: 1.5 }); b.segment(B, H, { color: "#be123c", dash: "4,3", w: 1.5 }); b.point(H.x, H.y, "H", { color: "#be123c", r: 5 }); }
+      if (document.getElementById("c3bI").checked) { b.circle(I.x, I.y, rIn, { color: "#b45309", fill: "rgba(180,83,9,0.08)" }); b.point(I.x, I.y, "I", { color: "#b45309", r: 5 }); }
+      if (document.getElementById("c3bE").checked && Math.hypot(H.x - O.x, H.y - O.y) > 1e-4) b.line(H.y - O.y, O.x - H.x, -(H.y - O.y) * O.x - (O.x - H.x) * O.y, { color: "#6d28d9", w: 2.3 });
+      b.point(A.x, A.y, "A", { drag: (x, y) => { st.A = { x, y }; draw(); } });
+      b.point(B.x, B.y, "B", { drag: (x, y) => { st.B = { x, y }; draw(); } });
+      b.point(C.x, C.y, "C", { drag: (x, y) => { st.C = { x, y }; draw(); } });
+      panel.innerHTML = `<div class="p-row" style="color:#1d4ed8"><strong>Baricentro G:</strong> (${fmtFrac(G.x)}; ${fmtFrac(G.y)})</div>
+        <div class="p-row" style="color:#047857"><strong>Circuncentro O:</strong> (${fmtFrac(O.x)}; ${fmtFrac(O.y)}) · R=${fmt(R)}</div>
+        <div class="p-row" style="color:#be123c"><strong>Ortocentro H:</strong> (${fmtFrac(H.x)}; ${fmtFrac(H.y)})</div>
+        <div class="p-row" style="color:#b45309"><strong>Incentro I:</strong> (${fmt(I.x)}; ${fmt(I.y)}) · r=${fmt(rIn)}</div>`;
+    };
+    labs["3b"] = { st, board: b, draw };
+    ["c3bG", "c3bO", "c3bH", "c3bI", "c3bE"].forEach(id => document.getElementById(id).addEventListener("change", draw));
+    document.querySelectorAll("[data-3bp]").forEach(btn => btn.addEventListener("click", () => {
+      if (btn.dataset["3bp"] === "def") { st.A = { x: 5, y: 3 }; st.B = { x: 7, y: -1 }; st.C = { x: 1, y: -1 }; b.setView(-2, 10, 1); }
+      else { st.A = { x: 0, y: 0 }; st.B = { x: 6, y: 0 }; st.C = { x: 0, y: 4 }; b.setView(-2, 10, 2); }
+      draw();
+    }));
+    draw();
+  } catch (e) { console.error("3B:", e); }
+
+  // 4
+  try {
+    const st = { mode: "dist", P: { x: -2, y: 0 }, A: { x: 1, y: -4 }, B: { x: 3, y: 2 }, C: { x: -2, y: 0 } };
+    const b = new SvgBoard("svgBox4", "cur4", { xMin: -6, xMax: 6, yCenter: 0 });
+    const panel = document.getElementById("panel4");
+    const draw = () => {
+      b.clear(); b.grid();
+      if (st.mode === "dist") {
+        const P = st.P, a = 3, bb = 2, c = 2;
+        b.line(a, bb, c, { color: "#1d4ed8", w: 2.5 });
+        const t = (a * P.x + bb * P.y + c) / (a * a + bb * bb), Q = { x: P.x - a * t, y: P.y - bb * t };
+        b.segment(P, Q, { color: "#be123c", dash: "4,3" }); b.point(Q.x, Q.y, "Q", { color: "#047857", r: 5 });
+        b.point(P.x, P.y, "P", { drag: (x, y) => { st.P = { x, y }; draw(); } });
+        panel.innerHTML = `<div class="p-row"><strong>Recta:</strong> 3x + 2y + 2 = 0</div><div class="p-row" style="color:#be123c"><strong>d(P, r):</strong> ${fmt(Math.abs(a * P.x + bb * P.y + c) / Math.hypot(a, bb), 3)} u</div>`;
+      } else if (st.mode === "tri") {
+        const { A, B, C } = st;
+        b.polygon([A, B, C]);
+        b.point(A.x, A.y, "A", { drag: (x, y) => { st.A = { x, y }; draw(); } });
+        b.point(B.x, B.y, "B", { color: "#1d4ed8", drag: (x, y) => { st.B = { x, y }; draw(); } });
+        b.point(C.x, C.y, "C", { color: "#047857", drag: (x, y) => { st.C = { x, y }; draw(); } });
+        panel.innerHTML = `<div class="p-row" style="color:#047857"><strong>Área:</strong> ${fmt(Math.abs((B.x - A.x) * (C.y - A.y) - (B.y - A.y) * (C.x - A.x)) / 2)} u²</div>`;
+      } else if (st.mode === "rombo") {
+        const pts = [{ x: -3, y: 2 }, { x: -2, y: -6 }, { x: 2, y: 1 }, { x: 1, y: 9 }];
+        b.polygon(pts); pts.forEach((p, i) => b.point(p.x, p.y, "ABCD"[i], { r: 5 }));
+        panel.innerHTML = `<div class="p-row" style="color:#047857"><strong>Rombo (Ej. 4.3):</strong> Área = 39 u²</div>`;
+      } else {
+        const pts = [{ x: 0, y: 0 }, { x: 4, y: 2 }, { x: 3, y: 5 }, { x: -1, y: 3 }];
+        b.polygon(pts); pts.forEach((p, i) => b.point(p.x, p.y, "ABCD"[i], { r: 5 }));
+        panel.innerHTML = `<div class="p-row" style="color:#047857"><strong>Paralelogramo (Ej. 4.4):</strong> Área = 14 u²</div>`;
+      }
+    };
+    labs["4"] = { st, board: b, draw };
+    document.querySelectorAll("[data-4]").forEach(btn => btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-4]").forEach(x => x.classList.remove("active"));
+      btn.classList.add("active"); st.mode = btn.dataset["4"];
+      if (st.mode === "rombo") b.setView(-12, 12, 1.5);
+      else if (st.mode === "para") b.setView(-3, 7, 2.5);
+      else b.setView(-6, 6, 0);
+      draw();
+    }));
+    draw();
+  } catch (e) { console.error("4:", e); }
+
+  // 5
+  try {
+    const st = { mode: "par", k: 31, tBis: 0 };
+    const b = new SvgBoard("svgBox5", "cur5", { xMin: -25, xMax: 15, yCenter: 5 });
+    const panel = document.getElementById("panel5");
+    const draw = () => {
+      b.clear(); b.grid();
+      if (st.mode === "par") {
+        b.line(4, -3, st.k, { color: "#1d4ed8" }); b.line(4, -3, 2 * st.k - 1, { color: "#be123c" });
+        panel.innerHTML = `<div class="slider-box"><span>k = <strong>${st.k}</strong></span><input type="range" id="sl5k" min="-35" max="35" step="1" value="${st.k}"></div>
+          <div class="ex-ctrls"><button type="button" class="btn" id="b5k1">k = 31</button><button type="button" class="btn" id="b5k2">k = −29</button></div>
+          <div class="p-row"><strong>d(r, s):</strong> ${fmt(Math.abs(st.k - 1) / 5, 2)} u</div>`;
+        document.getElementById("sl5k").addEventListener("input", e => { st.k = Number(e.target.value); draw(); });
+        document.getElementById("b5k1").addEventListener("click", () => { st.k = 31; draw(); });
+        document.getElementById("b5k2").addEventListener("click", () => { st.k = -29; draw(); });
+      } else if (st.mode === "bis") {
+        b.line(3, -4, 1, { color: "#1d4ed8" }); b.line(12, -5, 0, { color: "#047857" });
+        b.line(21, 27, -13, { color: "#be123c", dash: "6,4" }); b.line(99, -77, 13, { color: "#b45309", dash: "6,4" });
+        const px = st.tBis, py = (13 - 21 * px) / 27;
+        b.point(px, py, "P", { color: "#be123c", r: 5.5 });
+        panel.innerHTML = `<div class="slider-box"><span>Mover P:</span><input type="range" id="sl5p" min="-3" max="4" step="0.2" value="${st.tBis}"></div>
+          <div class="p-row"><strong>d(P,r) =</strong> ${fmt(Math.abs(3 * px - 4 * py + 1) / 5, 3)} u<br><strong>d(P,s) =</strong> ${fmt(Math.abs(12 * px - 5 * py) / 13, 3)} u ✓</div>`;
+        document.getElementById("sl5p").addEventListener("input", e => { st.tBis = Number(e.target.value); draw(); });
+      } else {
+        const A = { x: 2, y: 3 }, B = { x: -1, y: 2 }, C = { x: 3, y: 0 }, I = { x: 38 / 27, y: 49 / 27 };
+        b.polygon([A, B, C]); b.circle(I.x, I.y, 0.916, { color: "#047857", fill: "rgba(4,120,87,0.08)" });
+        b.line(2, -1, -1, { color: "#047857", w: 1.8 }); b.line(1, 2, -8, { color: "#94a3b8", dash: "5,4", w: 1.5 });
+        b.point(A.x, A.y, "A", { r: 5 }); b.point(B.x, B.y, "B", { r: 5 }); b.point(C.x, C.y, "C", { r: 5 }); b.point(I.x, I.y, "I", { color: "#be123c", r: 5.5 });
+        panel.innerHTML = `<div class="p-row"><strong>Incentro I (aprox.):</strong> (38/27, 49/27) ≈ (1,41; 1,81).</div>`;
+      }
+    };
+    labs["5"] = { st, board: b, draw };
+    document.querySelectorAll("[data-5]").forEach(btn => btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-5]").forEach(x => x.classList.remove("active"));
+      btn.classList.add("active"); st.mode = btn.dataset["5"];
+      if (st.mode === "par") b.setView(-25, 15, 5);
+      else if (st.mode === "bis") b.setView(-4, 5, 0.5);
+      else b.setView(-2, 5, 1.5);
+      draw();
+    }));
+    draw();
+  } catch (e) { console.error("5:", e); }
+
+  // 6
+  try {
+    const st = { mode: "ang", P1: { x: 2, y: 1 }, P2: { x: 3, y: 4 }, A: { x: 2, y: 0 }, B: { x: 1, y: 5 }, C: { x: 3, y: 3 } };
+    const b = new SvgBoard("svgBox6", "cur6", { xMin: -5, xMax: 6, yCenter: 1.5 });
+    const panel = document.getElementById("panel6");
+    const draw = () => {
+      b.clear(); b.grid();
+      if (st.mode === "ang") {
+        const O = { x: 0, y: 0 }, P1 = st.P1, P2 = st.P2;
+        b.line(P1.y, -P1.x, 0, { color: "#1d4ed8" }); b.line(P2.y, -P2.x, 0, { color: "#be123c" });
+        b.angleArc(O, Math.atan2(P1.y, P1.x), Math.atan2(P2.y, P2.x), 1.2);
+        b.point(P1.x, P1.y, "R", { color: "#1d4ed8", drag: (x, y) => { st.P1 = { x, y }; draw(); } });
+        b.point(P2.x, P2.y, "S", { color: "#be123c", drag: (x, y) => { st.P2 = { x, y }; draw(); } });
+        const cosA = Math.abs(P1.x * P2.x + P1.y * P2.y) / (Math.hypot(P1.x, P1.y) * Math.hypot(P2.x, P2.y) || 1);
+        const deg = Math.acos(Math.min(1, cosA)) * 180 / Math.PI;
+        panel.innerHTML = `<div class="p-row"><strong>Ángulo agudo α:</strong> ${toDMS(deg)} (${fmt(deg, 2)}°)</div><div class="p-row"><strong>Obtuso 180°−α:</strong> ${toDMS(180 - deg)}</div>`;
+      } else {
+        const { A, B, C } = st;
+        b.polygon([A, B, C]);
+        b.point(A.x, A.y, "A", { drag: (x, y) => { st.A = { x, y }; draw(); } });
+        b.point(B.x, B.y, "B", { color: "#1d4ed8", drag: (x, y) => { st.B = { x, y }; draw(); } });
+        b.point(C.x, C.y, "C", { color: "#047857", drag: (x, y) => { st.C = { x, y }; draw(); } });
+        const ang = (O, p1, p2) => Math.acos(Math.max(-1, Math.min(1, ((p1.x - O.x) * (p2.x - O.x) + (p1.y - O.y) * (p2.y - O.y)) / (Math.hypot(p1.x - O.x, p1.y - O.y) * Math.hypot(p2.x - O.x, p2.y - O.y) || 1)))) * 180 / Math.PI;
+        const aA = ang(A, B, C), aB = ang(B, A, C), aC = ang(C, A, B), mx = Math.max(aA, aB, aC);
+        const tipo = mx > 90.05 ? "Obtusángulo" : (Math.abs(mx - 90) <= 0.05 ? "Rectángulo" : "Acutángulo");
+        panel.innerHTML = `<div class="p-row"><strong>A:</strong> ${toDMS(aA)}<br><strong>B:</strong> ${toDMS(aB)}<br><strong>C:</strong> ${toDMS(aC)}</div>
+          <div class="p-row" style="color:#047857"><strong>Clasificación:</strong> ${tipo} (Suma = 180°)</div>`;
+      }
+    };
+    const setPreset = p => {
+      if (p === "ex61") { st.mode = "ang"; st.P1 = { x: 2, y: 1 }; st.P2 = { x: 3, y: 4 }; b.setView(-5, 6, 1.5); }
+      else if (p === "ex62") { st.mode = "ang"; st.P1 = { x: 2, y: 1 }; st.P2 = { x: 3, y: 3 }; b.setView(-5, 6, 1.5); }
+      else { st.mode = "tri"; st.A = { x: 2, y: 0 }; st.B = { x: 1, y: 5 }; st.C = { x: 3, y: 3 }; b.setView(-2, 6, 2.5); }
+      document.querySelectorAll("[data-6]").forEach(x => x.classList.toggle("active", x.dataset["6"] === st.mode));
+      draw();
+    };
+    labs["6"] = { st, board: b, draw, setPreset };
+    document.querySelectorAll("[data-6]").forEach(btn => btn.addEventListener("click", () => { st.mode = btn.dataset["6"]; document.querySelectorAll("[data-6]").forEach(x => x.classList.toggle("active", x.dataset["6"] === st.mode)); draw(); }));
+    document.querySelectorAll("[data-6p]").forEach(btn => btn.addEventListener("click", () => setPreset(btn.dataset["6p"])));
+    setPreset("ex61");
+  } catch (e) { console.error("6:", e); }
+
+  // 7
+  try {
+    const st = { scene: "ray", rayP: { x: 1, y: 2 }, droneV: { x: -2, y: -2 }, droneW: { x: -7, y: 0 }, pipeP: { x: 3, y: -1 }, antA: { x: 3, y: 3 }, antB: { x: 6, y: 2 }, antC: { x: 8, y: -2 }, brC: { x: 2, y: 3 } };
+    const b = new SvgBoard("svgBox7", "cur7", { xMin: -2, xMax: 8, yCenter: 0.5 });
+    const panel = document.getElementById("panel7");
+    const draw = () => {
+      b.clear(); b.grid();
+      if (st.scene === "ray") {
+        const P = st.rayP, I = { x: P.x + P.y, y: 0 }, Pp = { x: P.x, y: -P.y }, S = { x: I.x + P.y, y: P.y };
+        b.line(0, 1, 0, { color: "#0f172a", w: 3 }); b.vector(P, I, { color: "#1d4ed8" }); b.vector(I, S, { color: "#be123c" });
+        b.segment(Pp, I, { color: "#be123c", dash: "4,4", w: 1.5 });
+        b.point(I.x, 0, "I", { color: "#047857", r: 5 }); b.point(Pp.x, Pp.y, "P′", { color: "#b45309", r: 5 }); b.point(S.x, S.y, "S", { color: "#be123c", r: 5 });
+        b.point(P.x, P.y, "P", { color: "#1d4ed8", drag: (x, y) => { st.rayP = { x, y: Math.max(0.5, y) }; draw(); } });
+        panel.innerHTML = `<div class="p-row"><strong>7.1 Cultura Íbera · Baza:</strong><br>r: y = −x + ${fmt(I.x)} · s: y = x − ${fmt(I.x)}<br>Recorrido total = ${fmt(2 * Math.hypot(P.y, P.y), 2)} m</div>`;
+      } else if (st.scene === "drone") {
+        const A = { x: -6, y: -3 }, vx = st.droneV.x - A.x, vy = st.droneV.y - A.y, wx = st.droneW.x - A.x, wy = st.droneW.y - A.y;
+        const dx = vx + wx, dy = vy + wy, B = { x: A.x + 2 * dx, y: A.y + 2 * dy };
+        b.vector(A, st.droneV, { color: "#1d4ed8" }); b.vector(A, st.droneW, { color: "#b45309" }); b.vector(A, B, { color: "#047857", w: 3 });
+        b.point(A.x, A.y, "Narváez", { r: 5 }); b.point(B.x, B.y, "B(2min)", { color: "#047857", r: 5 });
+        b.point(st.droneV.x, st.droneV.y, "v", { color: "#1d4ed8", drag: (x, y) => { st.droneV = { x, y }; draw(); } });
+        b.point(st.droneW.x, st.droneW.y, "w", { color: "#b45309", drag: (x, y) => { st.droneW = { x, y }; draw(); } });
+        panel.innerHTML = `<div class="p-row"><strong>7.2 Sierra de Baza:</strong><br>d = (${fmt(dx)}, ${fmt(dy)}) km/min · Rapidez = ${fmt(Math.hypot(dx, dy))} km/min</div>`;
+      } else if (st.scene === "pipe") {
+        const P = st.pipeP, a = 3, bb = -4, c = 12;
+        b.line(a, bb, c, { color: "#1d4ed8", w: 2.6 }); b.line(a, bb, -(a * P.x + bb * P.y), { color: "#047857", dash: "6,4" });
+        const t = (a * P.x + bb * P.y + c) / 25, Q = { x: P.x - a * t, y: P.y - bb * t };
+        b.segment(P, Q, { color: "#be123c", w: 2.6 }); b.point(Q.x, Q.y, "Q", { color: "#047857", r: 5 });
+        b.point(P.x, P.y, "P", { color: "#be123c", drag: (x, y) => { st.pipeP = { x, y }; draw(); } });
+        panel.innerHTML = `<div class="p-row"><strong>7.3 Vega Baza–Caniles:</strong><br>Empalme Q(${fmt(Q.x)}, ${fmt(Q.y)}) · Acometida = ${fmt(Math.abs(a * P.x + bb * P.y + c) * 20, 0)} m</div>`;
+      } else if (st.scene === "antenna") {
+        const { antA: A, antB: B, antC: C } = st;
+        b.polygon([A, B, C]);
+        const D = 2 * (A.x * (B.y - C.y) + B.x * (C.y - A.y) + C.x * (A.y - B.y));
+        if (Math.abs(D) > 1e-6) {
+          const a2 = A.x * A.x + A.y * A.y, b2 = B.x * B.x + B.y * B.y, c2 = C.x * C.x + C.y * C.y;
+          const O = { x: (a2 * (B.y - C.y) + b2 * (C.y - A.y) + c2 * (A.y - B.y)) / D, y: (a2 * (C.x - B.x) + b2 * (A.x - C.x) + c2 * (B.x - A.x)) / D };
+          const R = Math.hypot(O.x - A.x, O.y - A.y);
+          b.circle(O.x, O.y, R, { color: "#047857", dash: "5,4" }); b.point(O.x, O.y, "Antena O", { color: "#be123c", r: 5.5 });
+          panel.innerHTML = `<div class="p-row"><strong>7.4 Negratín:</strong><br>Antena O(${fmt(O.x)}, ${fmt(O.y)}) · Radio R = ${fmt(R, 2)} km</div>`;
+        }
+        b.point(A.x, A.y, "A", { drag: (x, y) => { st.antA = { x, y }; draw(); } });
+        b.point(B.x, B.y, "B", { color: "#1d4ed8", drag: (x, y) => { st.antB = { x, y }; draw(); } });
+        b.point(C.x, C.y, "C", { color: "#047857", drag: (x, y) => { st.antC = { x, y }; draw(); } });
+      } else if (st.scene === "plot") {
+        const pts = [{ x: 3, y: 3 }, { x: 6, y: 0 }, { x: 4, y: -4 }, { x: 0, y: 0 }];
+        b.polygon(pts, { fill: "rgba(4,120,87,0.12)", color: "#047857" });
+        pts.forEach((p, i) => b.point(p.x, p.y, "ABCD"[i], { r: 5 }));
+        panel.innerHTML = `<div class="p-row"><strong>7.5 Geoparque (Cúllar–Galera):</strong><br>Trapecio rectángulo · Perímetro ≈ 186,14 m · Área = <strong>2 100 m²</strong>.</div>`;
+      } else if (st.scene === "fountain") {
+        b.line(4, -3, -5, { color: "#1d4ed8" }); b.line(0, 1, -1, { color: "#1d4ed8" });
+        b.line(1, -2, 0, { color: "#047857", dash: "5,4" }); b.line(2, 1, -5, { color: "#047857", dash: "5,4" });
+        b.line(1, 3, -10, { color: "#b45309", w: 2.5 });
+        b.circle(4, 2, 1, { color: "#be123c", dash: "3,3" }); b.circle(1, 3, 2, { color: "#be123c", dash: "3,3" });
+        b.point(2, 1, "V", { color: "#0f172a", r: 4.5 }); b.point(4, 2, "F1", { color: "#be123c", r: 5 }); b.point(1, 3, "F2", { color: "#be123c", r: 5 });
+        panel.innerHTML = `<div class="p-row"><strong>7.6 Urbanismo Baza:</strong><br>F1(4,2) a 100 m y F2(1,3) a 200 m de ambas avenidas.</div>`;
+      } else {
+        const A = { x: -4, y: 0 }, B = { x: 1, y: 0 }, C = st.brC;
+        b.line(0, 1, 0, { color: "#0f172a", w: 3 }); b.polygon([A, B, C], { fill: "rgba(109,40,217,0.1)", color: "#6d28d9" });
+        b.point(A.x, A.y, "A", { r: 5 }); b.point(B.x, B.y, "B", { r: 5 });
+        b.point(C.x, C.y, "C", { color: "#be123c", drag: (x, y) => { st.brC = { x, y: Math.max(0.5, y) }; draw(); } });
+        panel.innerHTML = `<div class="p-row"><strong>7.7 Vía Verde · Río Baza:</strong><br>Área celosía = ${fmt(5 * C.y / 2 * 100, 0)} m²</div>`;
+      }
+    };
+    const setPreset = sc => {
+      st.scene = sc;
+      document.querySelectorAll("[data-7]").forEach(x => x.classList.toggle("active", x.dataset["7"] === sc));
+      if (sc === "ray") b.setView(-2, 8, 0.5);
+      else if (sc === "drone") b.setView(-10, 6, 1);
+      else if (sc === "pipe") b.setView(-4, 7, 1);
+      else if (sc === "antenna") b.setView(-5, 12, -1);
+      else if (sc === "plot") b.setView(-2, 8, -0.5);
+      else if (sc === "fountain") b.setView(-2, 7, 2);
+      else b.setView(-6, 5, 1.5);
+      draw();
+    };
+    labs["7"] = { st, board: b, draw, setPreset };
+    document.querySelectorAll("[data-7]").forEach(btn => btn.addEventListener("click", () => setPreset(btn.dataset["7"])));
+    setPreset("ray");
+  } catch (e) { console.error("7:", e); }
+
+  // 8
+  try {
+    const b = new SvgBoard("svgBox8", "cur8", { xMin: -5, xMax: 8, yCenter: 1 });
+    labs["8"] = { board: b, draw: () => { b.clear(); b.grid(); }, panel: document.getElementById("panel8") };
+    b.clear(); b.grid();
+    labs["8"].panel.innerHTML = `<div class="p-row">Pulsa <strong>Comprobar</strong> o <strong>Ver en el plano</strong> en cualquier ejercicio para visualizarlo aquí.</div>`;
+  } catch (e) { console.error("8:", e); }
+
+  // Inyectar controles de Zoom (+, -, ↺) en todos los laboratorios
+  document.querySelectorAll("[data-zlab]").forEach(el => {
+    const k = el.dataset.zlab;
+    el.innerHTML = `<button type="button" data-za="in" title="Acercar">+</button><button type="button" data-za="out" title="Alejar">−</button><button type="button" data-za="rst" title="Centrar">↺</button>`;
+    el.addEventListener("click", e => {
+      const act = e.target.dataset.za;
+      if (!act || !labs[k]) return;
+      if (act === "in") labs[k].board.zoom(0.8);
+      else if (act === "out") labs[k].board.zoom(1.25);
+      else labs[k].board.resetView();
+      if (labs[k].draw) labs[k].draw();
+    });
+  });
+
+  /* =====================================================================
+     FASE 6: BLOQUE 8 — ACTIVIDADES, ENTRENADOR, FALLOS, SIMULACRO Y PDF
+     ===================================================================== */
+  // Pestañas Bloque 8
+  document.querySelectorAll("[data-tab]").forEach(btn => btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-tab]").forEach(x => x.classList.remove("active"));
+    btn.classList.add("active");
+    ["tab1", "tab2", "tab3", "tab4"].forEach(id => document.getElementById(id).classList.toggle("hidden", id !== btn.dataset.tab));
+  }));
+
+  /* ---------- Utilidades de formato (signo menos tipográfico, coma decimal, sin coeficientes redundantes) ---------- */
+  const N = n => fmt(n).replace("-", "−");
+  const par = n => (n < 0 ? `(${N(n)})` : N(n));
+  const pt = (x, y) => `(${N(x)}, ${N(y)})`;
+  const R = s => `<b class="chg">${s}</b>`;
+  const lead = k => (k === 1 ? "x" : k === -1 ? "−x" : `${N(k)}x`);
+  const rnd = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+  const pick = arr => arr[rnd(0, arr.length - 1)];
+  const shuffle = arr => { const r = [...arr]; for (let i = r.length - 1; i > 0; i--) { const j = rnd(0, i); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+  const near = (a, b, t = 0.02) => Math.abs(a - b) < t;
+  const nearP = (p, x, y, t = 0.02) => !!p && near(p[0], x, t) && near(p[1], y, t);
+  const ORANGE = "#f59e0b";
+  const view = (b, cx, cy, span = 21) => b.setView(cx - span / 2, cx + span / 2, cy);
+
+  /* Resolución paso a paso: lo que cambia respecto al paso anterior va en negrita y rojo (clase .chg) */
+  const renderSteps = arr => `<div class="rs">${arr.map((s, i) => `<div class="rs-row"><span class="rs-n">${i + 1}</span><div class="rs-body"><div class="rs-t">${s.t}</div><div class="rs-e">${s.e}</div></div></div>`).join("")}<div class="rs-leg"><b class="chg">Rojo y negrita</b> = lo que cambia respecto al paso anterior.</div></div>`;
+
+  const showOn8 = fn => { if (labs["8"]) { try { fn(labs["8"].board); } catch (e) {} } };
+
+  /* ---------- 1. Actividades guiadas: pistas progresivas, validación de formato y comprobación visual ---------- */
+  const QUIZ = [
+    {
+      id: 1, t: "1. Punto origen A", kind: "pair", ans: [2, 3], ph: "(2, 3)",
+      q: `Si ${M.m(`${M.vec("AB")} = (3, −2)`)} y ${M.m("B(5, 1)")}, halla ${M.m("A(x, y)")}.`,
+      hints: ["Idea: el vector es «extremo menos origen», AB = B − A. Despeja A.", "A = B − AB: resta coordenada a coordenada."],
+      steps: [{ t: "Despejamos A.", e: `A = B − AB` }, { t: "Sustituimos.", e: `A = (${R("5 − 3")}, ${R("1 − (−2)")})` }, { t: "Operamos.", e: `A = ${R("(2, 3)")}` }],
+      diag: v => (nearP(v, 8, -1) ? "Has sumado (B + AB). Como AB = B − A, debes restar: A = B − AB." : ""),
+      draw: b => { view(b, 3.5, 2, 12); b.clear(); b.grid(); b.vector({ x: 2, y: 3 }, { x: 5, y: 1 }, { color: "#1d4ed8" }); b.point(2, 3, "A", { color: "#047857" }); b.point(5, 1, "B"); }
+    },
+    {
+      id: 2, t: "2. Puntos alineados", kind: "num", ans: 7, ph: "7",
+      q: `Halla ${M.m("m")} para que ${M.m("(0, 1), (2, 5), (3, m)")} estén alineados.`,
+      hints: ["Idea: tres puntos están alineados si los vectores entre ellos son proporcionales.", "Toma P(0,1): PQ = (2, 4) y PR = (3, m − 1). Iguala las razones."],
+      steps: [{ t: "Dos vectores con origen en P.", e: `PQ = ${R("(2, 4)")}, &nbsp; PR = ${R("(3, m − 1)")}` }, { t: "Proporcionalidad.", e: `${R("2/3 = 4/(m − 1)")}` }, { t: "Producto en cruz.", e: `${R("2(m − 1) = 12")}` }, { t: "Despejamos.", e: `m − 1 = 6 &nbsp;⇒&nbsp; m = ${R("7")}` }],
+      diag: v => (near(v, 6) ? "Has dado m − 1. Despeja también el 1: m = 6 + 1." : ""),
+      draw: b => { view(b, 1.5, 4, 14); b.clear(); b.grid(); b.line(2, -1, 1); b.point(0, 1, "P"); b.point(2, 5, "Q"); b.point(3, 7, "R", { color: "#047857" }); }
+    },
+    {
+      id: 3, t: "3. Perpendicular", kind: "num", ans: 3, ph: "3",
+      q: `La recta perpendicular a ${M.m("2x − y + 4 = 0")} por ${M.m("(1, −2)")} es ${M.m("x + 2y + c = 0")}. Halla ${M.m("c")}.`,
+      hints: ["Idea: la forma x + 2y + c = 0 ya es perpendicular; solo falta que pase por (1, −2).", "Sustituye x = 1, y = −2 en x + 2y + c = 0 y despeja c."],
+      steps: [{ t: "Imponemos que pasa por (1, −2).", e: `${R("1 + 2·(−2) + c = 0")}` }, { t: "Operamos.", e: `${R("−3")} + c = 0` }, { t: "Despejamos.", e: `c = ${R("3")}` }],
+      diag: v => (near(v, -3) ? "Revisa el signo: de −3 + c = 0 se obtiene c = +3." : ""),
+      draw: b => { view(b, 0, 0, 14); b.clear(); b.grid(); b.line(2, -1, 4); b.line(1, 2, 3, { color: "#be123c" }); b.point(1, -2, "P", { color: "#047857" }); }
+    },
+    {
+      id: 4, t: "4. Paralelismo", kind: "num", ans: -4, ph: "-4",
+      q: `Halla ${M.m("m")} para que ${M.m("2x − 3y + 5 = 0")} y ${M.m("mx + 6y − 1 = 0")} sean paralelas.`,
+      hints: ["Idea: paralelas ⇔ A/A′ = B/B′ (coeficientes de x e y proporcionales).", "Plantea 2/m = −3/6 y despeja m."],
+      steps: [{ t: "Razones de los coeficientes.", e: `${R("2/m = −3/6")}` }, { t: "Simplificamos.", e: `2/m = ${R("−1/2")}` }, { t: "Despejamos m.", e: `m = ${R("−4")}` }],
+      diag: v => (near(v, 4) ? "Cuidado con el signo: −3 y 6 tienen signos opuestos, así que m también es negativo." : ""),
+      draw: b => { view(b, 0, 0, 14); b.clear(); b.grid(); b.line(2, -3, 5); b.line(-4, 6, -1, { color: "#047857" }); }
+    },
+    {
+      id: 5, t: "5. Simétrico", kind: "pair", ans: [4, 0], ph: "(4, 0)",
+      q: `Halla el simétrico de ${M.m("P(1, 1)")} respecto de ${M.m("y = 3x − 7")}: ${M.m("P′(x, y)")}.`,
+      hints: ["Idea: el pie de la perpendicular M es el punto medio de P y P′.", "Escribe la recta como 3x − y − 7 = 0 y calcula t = r(P)/(A² + B²); después M = P − t·(3, −1) y P′ = 2M − P."],
+      steps: [{ t: "Recta en forma general.", e: `r: 3x − y − 7 = 0` }, { t: "Evaluamos en P.", e: `r(P) = ${R("3·1 − 1 − 7 = −5")}` }, { t: "Parámetro t.", e: `t = ${R("−5/10 = −1/2")}` }, { t: "Pie de la perpendicular.", e: `M = (1, 1) − (${R("−1/2")})·(3, −1) = ${R("(5/2, 1/2)")}` }, { t: "Simétrico: P′ = 2M − P.", e: `P′ = (${R("5 − 1")}, ${R("1 − 1")}) = ${R("(4, 0)")}` }],
+      diag: v => (nearP(v, 2.5, 0.5) ? "Ese es el pie de la perpendicular M. El simétrico es P′ = 2M − P." : ""),
+      draw: b => { view(b, 2.5, 1, 14); b.clear(); b.grid(); b.line(3, -1, -7); b.point(1, 1, "P"); b.point(4, 0, "P′", { color: "#be123c" }); }
+    },
+    {
+      id: 6, t: "6. Distancia punto-recta", kind: "num", ans: 2, ph: "2",
+      q: `Calcula ${M.m("d(P, r)")} para ${M.m("P(1, 2)")} y ${M.m("r: 3x + 4y − 1 = 0")}.`,
+      hints: ["Idea: d = |A·x₀ + B·y₀ + C| / √(A² + B²).", "Sustituye A = 3, B = 4, C = −1 y P(1, 2). El denominador es √25."],
+      steps: [{ t: "Fórmula.", e: `d = |A·x<sub>0</sub> + B·y<sub>0</sub> + C| / √(A² + B²)` }, { t: "Sustituimos.", e: `d = |${R("3·1 + 4·2 − 1")}| / √(${R("3² + 4²")})` }, { t: "Operamos.", e: `d = ${R("10")} / ${R("5")}` }, { t: "Resultado.", e: `d = ${R("2")}` }],
+      diag: v => (near(v, 10) ? "Falta dividir entre √(A² + B²) = 5." : ""),
+      draw: b => { view(b, 1, 2, 14); b.clear(); b.grid(); b.line(3, 4, -1); b.point(1, 2, "P", { color: "#be123c" }); }
+    },
+    {
+      id: 7, t: "7. Ángulo entre rectas", kind: "num", ans: 45, tol: 0.2, ph: "45",
+      q: `Ángulo agudo (en grados) entre ${M.m("y = x + 1")} e ${M.m("y = 0")}.`,
+      hints: ["Idea: con las pendientes, tg α = |(m − m′)/(1 + m·m′)|.", "Aquí m = 1 y m′ = 0."],
+      steps: [{ t: "Pendientes.", e: `m = ${R("1")}, &nbsp; m′ = ${R("0")}` }, { t: "Fórmula.", e: `tg α = |(m − m′)/(1 + m·m′)|` }, { t: "Sustituimos.", e: `tg α = |${R("(1 − 0)/(1 + 0)")}| = ${R("1")}` }, { t: "Arco tangente.", e: `α = arctg(1) = ${R("45°")}` }],
+      diag: v => (near(v, 135, 0.5) ? "El ángulo agudo es el menor de los dos: 180° − 135° = 45°." : ""),
+      draw: b => { view(b, 0, 0, 12); b.clear(); b.grid(); b.line(1, -1, 1); b.line(0, 1, 0, { color: "#047857" }); }
+    }
+  ];
+
+  const solved = new Set(loadState().solved || []), grid = document.getElementById("quizGrid"), hintLv = {};
+  const quizCheck = (q, raw) => {
+    if (q.kind === "pair") { const p = parsePair(raw); return p ? { valid: true, ok: nearP(p, q.ans[0], q.ans[1]), v: p } : { valid: false, msg: PAIR_MSG }; }
+    const n = parseNum(raw);
+    return isFinite(n) ? { valid: true, ok: near(n, q.ans, q.tol || 0.02), v: n } : { valid: false, msg: NUM_MSG };
+  };
+  const quizPlot = (q, res) => { if (q.kind === "pair" && res && res.valid) showOn8(b => b.point(res.v[0], res.v[1], "Tu respuesta", { color: ORANGE })); };
+  const hintLabel = id => `💡 Pista (${hintLv[id] || 0}/3)`;
+  document.getElementById("scoreTxt").textContent = `${solved.size} / ${QUIZ.length}`;
+  grid.innerHTML = QUIZ.map(q => `<div class="q-card">
+    <h3>${q.t} <span id="qm${q.id}" class="tick">${solved.has(q.id) ? "✓" : ""}</span></h3><div>${q.q}</div>
+    <div class="q-in"><input type="text" id="qi${q.id}" placeholder="ej. ${q.ph}" autocomplete="off"></div>
+    <div class="ex-ctrls">
+      <button type="button" class="btn btn-pri" data-qc="${q.id}">Comprobar</button>
+      <button type="button" class="btn" data-qh="${q.id}" id="qhb${q.id}">${hintLabel(q.id)}</button>
+      <button type="button" class="btn" data-qs="${q.id}">Ver en el plano</button>
+    </div>
+    <div class="hint-box" id="qh${q.id}"></div>
+    <div class="fb" id="qf${q.id}"></div>
+  </div>`).join("");
+
+  grid.addEventListener("click", e => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const idC = btn.dataset.qc, idH = btn.dataset.qh, idS = btn.dataset.qs;
+    if (idH) {
+      const q = QUIZ.find(x => x.id == idH), lv = Math.min(3, (hintLv[q.id] || 0) + 1);
+      hintLv[q.id] = lv;
+      const box = document.getElementById("qh" + q.id);
+      box.classList.add("show");
+      box.innerHTML = [q.hints[0], q.hints[1], lv >= 3 ? renderSteps(q.steps) : ""].slice(0, lv).map((h, i) => `<div><b>Pista ${i + 1}${i === 2 ? " · resolución paso a paso" : ""}:</b> ${h}</div>`).join("");
+      btn.textContent = hintLabel(q.id);
+    }
+    if (idS) {
+      const q = QUIZ.find(x => x.id == idS);
+      showOn8(b => { q.draw(b); const r = quizCheck(q, document.getElementById("qi" + q.id).value); quizPlot(q, r); });
+      if (labs["8"]) labs["8"].panel.innerHTML = `<div class="p-row"><strong>${q.t}:</strong> ${q.hints[0]}</div>`;
+    }
+    if (idC) {
+      const q = QUIZ.find(x => x.id == idC), res = quizCheck(q, document.getElementById("qi" + idC).value);
+      const fb = document.getElementById("qf" + idC);
+      if (!res.valid) { fb.className = "fb warn"; fb.textContent = "⚠ Formato no reconocido. " + res.msg; return; }
+      if (res.ok) { solved.add(q.id); saveState({ solved: [...solved] }); document.getElementById("qm" + q.id).textContent = "✓"; }
+      document.getElementById("scoreTxt").textContent = `${solved.size} / ${QUIZ.length}`;
+      fb.className = "fb " + (res.ok ? "ok" : "err");
+      fb.textContent = res.ok ? "✓ ¡Correcto!" : "✗ " + (q.diag(res.v) || "Revisa el cálculo o usa las pistas.");
+      showOn8(b => { q.draw(b); quizPlot(q, res); });
+    }
+  });
+
+  /* ---------- Generador de ejercicios (entrenador, ficha PDF y simulacro) ---------- */
+  const CATS = {
+    mid: "Vector y punto medio", gen: "Ecuación general por dos puntos", pos: "Posición relativa de dos rectas",
+    dist: "Distancia punto-recta", ang: "Ángulo entre dos rectas", sym: "Simétrico de un punto respecto de una recta",
+    dpar: "Distancia entre rectas paralelas", area: "Área de un triángulo", bary: "Baricentro de un triángulo"
+  };
+  const CAT_KEYS = Object.keys(CATS);
+  const PAIR_MSG = "Escribe un par como (2, 3) o (5/2; 1,5).";
+  const NUM_MSG = "Escribe un número (admite 3/2, 1,5 o 1.5).";
+  const det3 = (A, B, C) => (B.x - A.x) * (C.y - A.y) - (B.y - A.y) * (C.x - A.x);
+
+  function gMid() {
+    let A, B;
+    do { A = { x: rnd(-3, 3) * 2, y: rnd(-3, 3) * 2 }; B = { x: rnd(-3, 3) * 2, y: rnd(-3, 3) * 2 }; } while (A.x === B.x && A.y === B.y);
+    const v = { x: B.x - A.x, y: B.y - A.y }, m = { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 };
+    return {
+      cat: "mid",
+      prompt: `Dados ${M.m(`A${pt(A.x, A.y)}`)} y ${M.m(`B${pt(B.x, B.y)}`)}, calcula el vector ${M.m(M.vec("AB"))} y el punto medio ${M.m("M")} (formato <code>(x, y)</code>).`,
+      fields: [{ kind: "pair", label: "AB =", ph: "(x, y)" }, { kind: "pair", label: "M =", ph: "(x, y)" }],
+      ok: v2 => nearP(v2[0], v.x, v.y) && nearP(v2[1], m.x, m.y),
+      diag: v2 => {
+        if (nearP(v2[0], -v.x, -v.y)) return "Has calculado BA = A − B. El vector AB es «extremo − origen»: B − A.";
+        if ((m.x !== 0 || m.y !== 0) && nearP(v2[1], A.x + B.x, A.y + B.y)) return "En el punto medio hay que dividir la suma entre 2.";
+        return "";
+      },
+      steps: [
+        { t: "El vector va de A a B: extremo menos origen.", e: `AB = (x<sub>B</sub> − x<sub>A</sub>, y<sub>B</sub> − y<sub>A</sub>)` },
+        { t: "Sustituimos las coordenadas.", e: `AB = (${R(N(B.x))} − ${R(par(A.x))}, ${R(N(B.y))} − ${R(par(A.y))})` },
+        { t: "Operamos.", e: `AB = ${R(pt(v.x, v.y))}` },
+        { t: "El punto medio es la media de las coordenadas.", e: `M = ((x<sub>A</sub> + x<sub>B</sub>)/2, (y<sub>A</sub> + y<sub>B</sub>)/2)` },
+        { t: "Sustituimos.", e: `M = (${R(`(${N(A.x)} + ${par(B.x)})`)}/2, ${R(`(${N(A.y)} + ${par(B.y)})`)}/2)` },
+        { t: "Operamos.", e: `M = ${R(pt(m.x, m.y))}` }
+      ],
+      draw: b => { view(b, m.x, m.y); b.clear(); b.grid(); b.point(A.x, A.y, "A"); b.point(B.x, B.y, "B"); },
+      reveal: b => { b.vector({ x: A.x, y: A.y }, { x: B.x, y: B.y }, { color: "#1d4ed8" }); b.point(m.x, m.y, "M", { color: "#047857" }); },
+      plot: (b, v2) => { b.vector({ x: A.x, y: A.y }, { x: A.x + v2[0][0], y: A.y + v2[0][1] }, { color: ORANGE, dash: "5,4" }); b.point(v2[1][0], v2[1][1], "M (tú)", { color: ORANGE }); }
+    };
+  }
+
+  function gGen() {
+    const m = pick([-2, -1, 1, 2]), n = rnd(-4, 4), x1 = rnd(-2, 2), dx = rnd(1, 2), x2 = x1 + dx, y1 = m * x1 + n, y2 = m * x2 + n;
+    const cx = (x1 + x2) / 2, cy = m * cx + n;
+    return {
+      cat: "gen",
+      prompt: `Halla el término independiente ${M.m("c")} de la recta que pasa por ${M.m(`A${pt(x1, y1)}`)} y ${M.m(`B${pt(x2, y2)}`)}, escrita como ${M.m(`${lead(m)} − y + c = 0`)}.`,
+      fields: [{ kind: "num", label: "c =", ph: "número" }],
+      ok: v => near(v[0], n),
+      diag: v => (n !== 0 && near(v[0], -n) ? "Revisa el signo: de m·x₁ − y₁ + c = 0 se despeja c = y₁ − m·x₁." : ""),
+      steps: [
+        { t: "Calculamos la pendiente con los dos puntos.", e: `m = (y<sub>2</sub> − y<sub>1</sub>)/(x<sub>2</sub> − x<sub>1</sub>)` },
+        { t: "Sustituimos.", e: `m = (${R(N(y2))} − ${R(par(y1))})/(${R(N(x2))} − ${R(par(x1))})` },
+        { t: "Operamos.", e: `m = ${R(N(y2 - y1))}/${R(N(x2 - x1))} = ${R(N(m))}` },
+        { t: "Llevamos m a la ecuación pedida.", e: `${R(lead(m))} − y + c = 0` },
+        { t: "Imponemos que pasa por A.", e: `${lead(m)} − y + c = 0 &nbsp;⇒&nbsp; ${R(`${par(m)}·${par(x1)}`)} − ${R(par(y1))} + c = 0` },
+        { t: "Despejamos c.", e: `${R(N(m * x1))} − ${R(par(y1))} + c = 0 &nbsp;⇒&nbsp; c = ${R(N(n))}` },
+        { t: "Ecuación final.", e: `${R(fmtEq(m, -1, n))}` }
+      ],
+      draw: b => { view(b, cx, cy); b.clear(); b.grid(); b.point(x1, y1, "A"); b.point(x2, y2, "B"); },
+      reveal: b => { b.line(m, -1, n); }
+    };
+  }
+
+  function gPos() {
+    const type = pick(["par", "coinc", "sec"]);
+    const a = rnd(1, 3), bb = rnd(1, 3), c = rnd(-3, 3);
+    let a2, b2, c2;
+    if (type === "sec") {
+      do { a2 = pick([-3, -2, -1, 1, 2, 3]); b2 = pick([-3, -2, -1, 1, 2, 3]); } while (a * b2 - a2 * bb === 0);
+      c2 = rnd(-3, 3);
+    } else {
+      const k = pick([-2, -1, 2, 3]);
+      a2 = k * a; b2 = k * bb;
+      c2 = type === "coinc" ? k * c : k * c + pick([-3, -2, -1, 1, 2, 3]);
+    }
+    const d1 = a * b2 - a2 * bb, d2 = a * c2 - a2 * c;
+    const name = { par: "Paralelas", coinc: "Coincidentes", sec: "Secantes" };
+    const steps = [
+      { t: "Escribimos los coeficientes (A, B, C) de cada recta.", e: `r: (${N(a)}, ${N(bb)}, ${N(c)}) &nbsp;&nbsp; s: (${N(a2)}, ${N(b2)}, ${N(c2)})` },
+      { t: "Comparamos A/A′ con B/B′ (producto en cruz, así evitamos dividir).", e: `A·B′ − A′·B = ${par(a)}·${par(b2)} − ${par(a2)}·${par(bb)} = ${R(N(d1))}` }
+    ];
+    if (type === "sec") {
+      steps.push({ t: "No es cero: los coeficientes no son proporcionales.", e: `A·B′ − A′·B ${R("≠ 0")} &nbsp;⇒&nbsp; ${R("Secantes")} (se cortan en un punto)` });
+    } else {
+      steps.push({ t: "Es cero: los coeficientes de x e y son proporcionales. Falta comparar los términos independientes.", e: `A·B′ − A′·B ${R("= 0")} &nbsp;⇒&nbsp; A/A′ = B/B′` });
+      steps.push({ t: "Comparamos también A con C (producto en cruz).", e: `A·C′ − A′·C = ${par(a)}·${par(c2)} − ${par(a2)}·${par(c)} = ${R(N(d2))}` });
+      steps.push({ t: type === "coinc" ? "También se cumple la proporcionalidad con C: son la misma recta." : "No se cumple con C: no tienen puntos comunes.", e: type === "coinc" ? `A·C′ − A′·C ${R("= 0")} &nbsp;⇒&nbsp; ${R("Coincidentes")}` : `A·C′ − A′·C ${R("≠ 0")} &nbsp;⇒&nbsp; ${R("Paralelas")}` });
+    }
+    const ix = type === "sec" ? (bb * c2 - b2 * c) / d1 : 0, iy = type === "sec" ? (a2 * c - a * c2) / d1 : 0;
+    return {
+      cat: "pos",
+      prompt: `Indica la posición relativa de ${M.m(`r: ${fmtEq(a, bb, c)}`)} y ${M.m(`s: ${fmtEq(a2, b2, c2)}`)}.`,
+      fields: [{ kind: "sel", label: "", options: [["par", "Paralelas"], ["coinc", "Coincidentes"], ["sec", "Secantes"]] }],
+      ok: v => v[0] === type,
+      diag: v => {
+        if (type === "sec") return "Las razones A/A′ y B/B′ son distintas: las rectas se cortan en un punto.";
+        if (v[0] === "sec") return "Si A/A′ = B/B′ las rectas no se cortan en un solo punto: son paralelas o coincidentes.";
+        if (type === "coinc") return "Las tres razones coinciden (también con C): es la misma recta.";
+        return "A/A′ = B/B′ pero C/C′ es distinta: no es la misma recta, son paralelas.";
+      },
+      steps,
+      draw: b => { view(b, ix, iy, 16); b.clear(); b.grid(); },
+      reveal: b => { b.line(a, bb, c); b.line(a2, b2, c2, { color: "#be123c", dash: type === "coinc" ? "6,4" : "" }); }
+    };
+  }
+
+  function gDist() {
+    const [h1, h2, h] = pick([[3, 4, 5], [5, 12, 13], [8, 15, 17], [6, 8, 10]]);
+    let a = h1, bb = h2;
+    if (rnd(0, 1)) [a, bb] = [bb, a];
+    a *= pick([1, -1]); bb *= pick([1, -1]);
+    const px = rnd(-3, 3), py = rnd(-3, 3), k = h > 13 ? rnd(1, 2) : rnd(1, 3), s = pick([1, -1]);
+    const c = s * k * h - (a * px + bb * py), val = s * k * h;
+    return {
+      cat: "dist",
+      prompt: `Calcula ${M.m("d(P, r)")} para ${M.m(`P${pt(px, py)}`)} y ${M.m(`r: ${fmtEq(a, bb, c)}`)}.`,
+      fields: [{ kind: "num", label: "d =", ph: "número" }],
+      ok: v => near(v[0], k),
+      diag: v => (near(v[0], k * h) ? "Falta dividir entre √(A² + B²)." : v[0] < 0 ? "Una distancia es siempre positiva (valor absoluto)." : ""),
+      steps: [
+        { t: "Aplicamos la fórmula de la distancia de un punto a una recta.", e: `d(P, r) = |A·x<sub>0</sub> + B·y<sub>0</sub> + C| / √(A² + B²)` },
+        { t: "Sustituimos los coeficientes y las coordenadas de P.", e: `d = |${R(`${par(a)}·${par(px)} + ${par(bb)}·${par(py)} + ${par(c)}`)}| / √(${R(`${par(a)}² + ${par(bb)}²`)})` },
+        { t: "Calculamos numerador y radicando.", e: `d = |${R(N(val))}| / √${R(N(a * a + bb * bb))}` },
+        { t: "Valor absoluto y raíz.", e: `d = ${R(N(Math.abs(val)))} / ${R(N(h))}` },
+        { t: "Dividimos.", e: `d = ${R(N(k))}` }
+      ],
+      draw: b => { view(b, px, py); b.clear(); b.grid(); b.line(a, bb, c); b.point(px, py, "P", { color: "#be123c" }); }
+    };
+  }
+
+  function gAng() {
+    const NS = [[1, 1], [1, -1], [1, 2], [2, -1], [1, 3], [3, -1], [2, 1], [1, 0], [0, 1], [2, 3], [3, 2], [1, -2], [3, 1], [1, -3], [2, -3]];
+    let n1, n2, dot, cr;
+    do { n1 = pick(NS); n2 = pick(NS); dot = n1[0] * n2[0] + n1[1] * n2[1]; cr = n1[0] * n2[1] - n1[1] * n2[0]; } while (dot === 0 || cr === 0);
+    const [a1, b1] = n1, [a2, b2] = n2, c1 = rnd(-3, 3), c2 = rnd(-3, 3);
+    const q1 = a1 * a1 + b1 * b1, q2 = a2 * a2 + b2 * b2, cosv = Math.abs(dot) / Math.sqrt(q1 * q2), al = Math.acos(cosv) * 180 / Math.PI;
+    const D = a1 * b2 - a2 * b1, ix = (b1 * c2 - b2 * c1) / D, iy = (a2 * c1 - a1 * c2) / D;
+    return {
+      cat: "ang",
+      prompt: `Calcula el ángulo agudo entre ${M.m(`r: ${fmtEq(a1, b1, c1)}`)} y ${M.m(`s: ${fmtEq(a2, b2, c2)}`)}. Da el resultado en grados, con 2 decimales (se admite 1).`,
+      fields: [{ kind: "num", label: "α (°) =", ph: "ej. 45" }],
+      ok: v => near(v[0], al, 0.15),
+      diag: v => (near(v[0], 180 - al, 0.3) ? "El ángulo entre dos rectas se toma agudo (menor que 90°): usa el valor absoluto del producto escalar." : near(v[0], 90 - al, 0.3) ? "Parece que has intercambiado seno y coseno. Con los vectores normales se usa cos α = |n₁·n₂| / (|n₁|·|n₂|)." : ""),
+      steps: [
+        { t: "El ángulo entre las rectas es el ángulo entre sus vectores normales n = (A, B).", e: `cos α = |n<sub>1</sub>·n<sub>2</sub>| / (|n<sub>1</sub>|·|n<sub>2</sub>|)` },
+        { t: "Leemos los vectores normales.", e: `n<sub>1</sub> = ${R(pt(a1, b1))}, &nbsp; n<sub>2</sub> = ${R(pt(a2, b2))}` },
+        { t: "Sustituimos.", e: `cos α = |${R(`${par(a1)}·${par(a2)} + ${par(b1)}·${par(b2)}`)}| / (${R(`√${q1}`)}·${R(`√${q2}`)})` },
+        { t: "Operamos.", e: `cos α = ${R(N(Math.abs(dot)))} / ${R(`√${q1 * q2}`)} ≈ ${R(fmt(cosv, 4))}` },
+        { t: "Aplicamos el arco coseno.", e: `α = arccos(${fmt(cosv, 4)}) ≈ ${R(fmt(al, 2) + "°")}` }
+      ],
+      draw: b => { view(b, ix, iy, 16); b.clear(); b.grid(); },
+      reveal: b => { b.line(a1, b1, c1); b.line(a2, b2, c2, { color: "#be123c" }); b.point(ix, iy, "", { color: "#047857" }); }
+    };
+  }
+
+  function gSym() {
+    const [a, bb] = pick([[1, 1], [1, -1], [2, 1], [1, 2], [3, 1], [1, 3], [2, -1], [1, -2]]);
+    const Mf = { x: rnd(-3, 3), y: rnd(-3, 3) }, s = pick([-2, -1, 1, 2]);
+    const P = { x: Mf.x + s * a, y: Mf.y + s * bb }, Pp = { x: Mf.x - s * a, y: Mf.y - s * bb }, c = -(a * Mf.x + bb * Mf.y);
+    const q = a * a + bb * bb, val = s * q;
+    return {
+      cat: "sym",
+      prompt: `Halla el simétrico ${M.m("P′")} del punto ${M.m(`P${pt(P.x, P.y)}`)} respecto de la recta ${M.m(`r: ${fmtEq(a, bb, c)}`)}.`,
+      fields: [{ kind: "pair", label: "P′ =", ph: "(x, y)" }],
+      ok: v => nearP(v[0], Pp.x, Pp.y),
+      diag: v => (nearP(v[0], Mf.x, Mf.y) ? "Ese es el pie de la perpendicular M (proyección de P). El simétrico cumple P′ = 2M − P." : ""),
+      steps: [
+        { t: "Evaluamos la recta en P.", e: `r(P) = A·x + B·y + C = ${R(`${par(a)}·${par(P.x)} + ${par(bb)}·${par(P.y)} + ${par(c)}`)} = ${R(N(val))}` },
+        { t: "Parámetro de la proyección.", e: `t = r(P)/(A² + B²) = ${R(N(val))}/${R(N(q))} = ${R(N(s))}` },
+        { t: "Pie de la perpendicular: M = P − t·(A, B).", e: `M = ${pt(P.x, P.y)} − ${R(par(s))}·${pt(a, bb)} = ${R(pt(Mf.x, Mf.y))}` },
+        { t: "M es el punto medio de P y P′, luego P′ = 2M − P.", e: `P′ = ${R("2")}·${pt(Mf.x, Mf.y)} − ${pt(P.x, P.y)}` },
+        { t: "Operamos coordenada a coordenada.", e: `P′ = (${R(`2·${par(Mf.x)} − ${par(P.x)}`)}, ${R(`2·${par(Mf.y)} − ${par(P.y)}`)}) = ${R(pt(Pp.x, Pp.y))}` }
+      ],
+      draw: b => { view(b, Mf.x, Mf.y); b.clear(); b.grid(); b.line(a, bb, c); b.point(P.x, P.y, "P", { color: "#be123c" }); },
+      reveal: b => { b.segment(P, Pp, { color: "#64748b", dash: "5,4" }); b.point(Mf.x, Mf.y, "M", { color: "#047857" }); b.point(Pp.x, Pp.y, "P′", { color: "#1d4ed8" }); },
+      plot: (b, v) => { b.point(v[0][0], v[0][1], "P′ (tú)", { color: ORANGE }); }
+    };
+  }
+
+  function gDpar() {
+    const [h1, h2, h] = pick([[3, 4, 5], [5, 12, 13], [6, 8, 10], [8, 15, 17]]);
+    let a = h1, bb = h2;
+    if (rnd(0, 1)) [a, bb] = [bb, a];
+    if (rnd(0, 1)) bb = -bb;
+    const c = rnd(-4, 4), m = rnd(1, 3), c2 = c + pick([-1, 1]) * m * h, k = rnd(0, 1) ? 2 : 1;
+    const q = a * a + bb * bb, fx = -a * c / q, fy = -bb * c / q;
+    const steps = [];
+    if (k === 2) steps.push({ t: "Los coeficientes de x e y deben ser iguales: dividimos s entre 2.", e: `s: ${fmtEq(2 * a, 2 * bb, 2 * c2)} &nbsp;⇒&nbsp; s: ${R(fmtEq(a, bb, c2))}` });
+    else steps.push({ t: "Comprobamos que A y B coinciden en ambas rectas.", e: `r: ${fmtEq(a, bb, c)} &nbsp;&nbsp; s: ${fmtEq(a, bb, c2)}` });
+    steps.push({ t: "Fórmula de la distancia entre rectas paralelas.", e: `d(r, s) = |C′ − C| / √(A² + B²)` });
+    steps.push({ t: "Sustituimos.", e: `d = |${R(par(c2))} − ${R(par(c))}| / √(${R(`${par(a)}² + ${par(bb)}²`)})` });
+    steps.push({ t: "Operamos.", e: `d = ${R(N(m * h))} / ${R(N(h))} = ${R(N(m))}` });
+    return {
+      cat: "dpar",
+      prompt: `Calcula la distancia entre las rectas paralelas ${M.m(`r: ${fmtEq(a, bb, c)}`)} y ${M.m(`s: ${fmtEq(k * a, k * bb, k * c2)}`)}.`,
+      fields: [{ kind: "num", label: "d =", ph: "número" }],
+      ok: v => near(v[0], m),
+      diag: v => (k === 2 && near(v[0], Math.abs(2 * c2 - c) / h, 0.05) ? "Antes de aplicar la fórmula hay que igualar los coeficientes de x e y (dividir s entre 2)." : near(v[0], m * h) ? "Falta dividir entre √(A² + B²)." : ""),
+      steps,
+      draw: b => { view(b, fx, fy, 16); b.clear(); b.grid(); b.line(a, bb, c); b.line(k * a, k * bb, k * c2, { color: "#be123c" }); }
+    };
+  }
+
+  function gArea() {
+    let A, B, C, d;
+    do { A = { x: rnd(-3, 5), y: rnd(-3, 5) }; B = { x: rnd(-3, 5), y: rnd(-3, 5) }; C = { x: rnd(-3, 5), y: rnd(-3, 5) }; d = det3(A, B, C); } while (Math.abs(d) < 2);
+    const u = { x: B.x - A.x, y: B.y - A.y }, w = { x: C.x - A.x, y: C.y - A.y }, area = Math.abs(d) / 2;
+    return {
+      cat: "area",
+      prompt: `Calcula el área del triángulo de vértices ${M.m(`A${pt(A.x, A.y)}`)}, ${M.m(`B${pt(B.x, B.y)}`)} y ${M.m(`C${pt(C.x, C.y)}`)} (en u²; admite decimales o fracción).`,
+      fields: [{ kind: "num", label: "S =", ph: "u²" }],
+      ok: v => near(v[0], area),
+      diag: v => (near(v[0], Math.abs(d)) ? "Has olvidado el factor ½: el área es la mitad del valor absoluto del determinante." : v[0] < 0 ? "Un área nunca es negativa: usa el valor absoluto." : ""),
+      steps: [
+        { t: "Tomamos los vectores que parten de A.", e: `AB = B − A = ${R(pt(u.x, u.y))}, &nbsp; AC = C − A = ${R(pt(w.x, w.y))}` },
+        { t: "El área es la mitad del valor absoluto del determinante.", e: `S = ½ · |x<sub>AB</sub>·y<sub>AC</sub> − x<sub>AC</sub>·y<sub>AB</sub>|` },
+        { t: "Sustituimos.", e: `S = ½ · |${R(`${par(u.x)}·${par(w.y)} − ${par(w.x)}·${par(u.y)}`)}|` },
+        { t: "Operamos.", e: `S = ½ · |${R(N(d))}| = ${R("½")} · ${R(N(Math.abs(d)))}` },
+        { t: "Resultado.", e: `S = ${R(fmt(area) + " u²")}` }
+      ],
+      draw: b => { view(b, (A.x + B.x + C.x) / 3, (A.y + B.y + C.y) / 3); b.clear(); b.grid(); b.polygon([A, B, C]); b.point(A.x, A.y, "A"); b.point(B.x, B.y, "B"); b.point(C.x, C.y, "C"); }
+    };
+  }
+
+  function gBary() {
+    let A, B, C, G;
+    do {
+      G = { x: rnd(-2, 2), y: rnd(-2, 2) };
+      A = { x: rnd(-3, 3), y: rnd(-3, 3) }; B = { x: rnd(-3, 3), y: rnd(-3, 3) };
+      C = { x: 3 * G.x - A.x - B.x, y: 3 * G.y - A.y - B.y };
+    } while (Math.abs(C.x) > 6 || Math.abs(C.y) > 6 || Math.abs(det3(A, B, C)) < 2);
+    const sx = A.x + B.x + C.x, sy = A.y + B.y + C.y;
+    return {
+      cat: "bary",
+      prompt: `Halla el baricentro ${M.m("G")} del triángulo de vértices ${M.m(`A${pt(A.x, A.y)}`)}, ${M.m(`B${pt(B.x, B.y)}`)} y ${M.m(`C${pt(C.x, C.y)}`)}.`,
+      fields: [{ kind: "pair", label: "G =", ph: "(x, y)" }],
+      ok: v => nearP(v[0], G.x, G.y),
+      diag: v => ((sx !== 0 || sy !== 0) && nearP(v[0], sx / 2, sy / 2) ? "El baricentro es la media de los TRES vértices: divide entre 3, no entre 2." : ""),
+      steps: [
+        { t: "El baricentro es la media de las coordenadas de los tres vértices.", e: `G = ((x<sub>A</sub> + x<sub>B</sub> + x<sub>C</sub>)/3, (y<sub>A</sub> + y<sub>B</sub> + y<sub>C</sub>)/3)` },
+        { t: "Sustituimos.", e: `G = (${R(`(${N(A.x)} + ${par(B.x)} + ${par(C.x)})`)}/3, ${R(`(${N(A.y)} + ${par(B.y)} + ${par(C.y)})`)}/3)` },
+        { t: "Sumamos.", e: `G = (${R(N(sx))}/3, ${R(N(sy))}/3)` },
+        { t: "Dividimos.", e: `G = ${R(pt(G.x, G.y))}` }
+      ],
+      draw: b => { view(b, G.x, G.y, 26); b.clear(); b.grid(); b.polygon([A, B, C]); b.point(A.x, A.y, "A"); b.point(B.x, B.y, "B"); b.point(C.x, C.y, "C"); },
+      reveal: b => {
+        [[A, B, C], [B, A, C], [C, A, B]].forEach(([V, P1, P2]) => b.segment(V, { x: (P1.x + P2.x) / 2, y: (P1.y + P2.y) / 2 }, { color: "#94a3b8", dash: "5,4", w: 1.6 }));
+        b.point(G.x, G.y, "G", { color: "#047857" });
+      },
+      plot: (b, v) => { b.point(v[0][0], v[0][1], "G (tú)", { color: ORANGE }); }
+    };
+  }
+
+  const BUILDERS = { mid: gMid, gen: gGen, pos: gPos, dist: gDist, ang: gAng, sym: gSym, dpar: gDpar, area: gArea, bary: gBary };
+  function buildExercise(cat) {
+    if (cat === "mix") cat = pick(CAT_KEYS);
+    return BUILDERS[cat]();
+  }
+
+  /* Entradas y evaluación genéricas (validación de formato incluida) */
+  function exInputs(ex, pfx) {
+    return ex.fields.map((f, i) => f.kind === "sel"
+      ? `<select id="${pfx}${i + 1}" aria-label="Respuesta">${f.options.map(o => `<option value="${o[0]}">${o[1]}</option>`).join("")}</select>`
+      : `<label>${f.label} <input id="${pfx}${i + 1}" placeholder="${f.ph}" autocomplete="off"></label>`).join("");
+  }
+  function exEval(ex, pfx) {
+    const vals = [];
+    for (let i = 0; i < ex.fields.length; i++) {
+      const f = ex.fields[i], raw = document.getElementById(pfx + (i + 1)).value;
+      if (f.kind === "sel") { vals.push(raw); continue; }
+      if (f.kind === "pair") { const p = parsePair(raw); if (!p) return { valid: false, msg: PAIR_MSG }; vals.push(p); }
+      else { const n = parseNum(raw); if (!isFinite(n)) return { valid: false, msg: NUM_MSG }; vals.push(n); }
+    }
+    const ok = ex.ok(vals);
+    return { valid: true, ok, vals, msg: ok ? "" : (ex.diag ? ex.diag(vals) : "") };
+  }
+
+  /* ---------- Entrenador infinito ---------- */
+  let curTr = null, trSolved = loadState().trSolved || 0, trStreak = loadState().trStreak || 0, trBest = loadState().trBest || 0;
+  document.getElementById("trSolved").textContent = trSolved;
+  document.getElementById("trStreak").textContent = trStreak;
+  const trCatSel = document.getElementById("trCat");
+  if (loadState().trCat && [...trCatSel.options].some(o => o.value === loadState().trCat)) trCatSel.value = loadState().trCat;
+
+  function genTrainer() {
+    curTr = buildExercise(trCatSel.value);
+    curTr.counted = false;
+    document.getElementById("trPrompt").innerHTML = `<span class="cat-tag">${CATS[curTr.cat]}</span><br>${curTr.prompt}`;
+    document.getElementById("trInputs").innerHTML = exInputs(curTr, "trIn");
+    const fb = document.getElementById("trFb"); fb.className = "fb"; fb.textContent = "";
+    document.getElementById("trSteps").style.display = "none";
+    showOn8(b => { curTr.draw(b); });
+    if (labs["8"]) labs["8"].panel.innerHTML = `<div class="p-row">Gráfica sincronizada con el ejercicio actual. Al comprobar, aparecerá la solución y tu respuesta (en naranja).</div>`;
+  }
+
+  document.getElementById("trNewBtn").addEventListener("click", genTrainer);
+  trCatSel.addEventListener("change", () => { saveState({ trCat: trCatSel.value }); genTrainer(); });
+  document.getElementById("trStepBtn").addEventListener("click", () => {
+    if (!curTr) return;
+    const stp = document.getElementById("trSteps");
+    stp.innerHTML = renderSteps(curTr.steps);
+    stp.style.display = "block";
+    showOn8(b => { curTr.draw(b); if (curTr.reveal) curTr.reveal(b); });
+  });
+  document.getElementById("trCheckBtn").addEventListener("click", () => {
+    if (!curTr) return;
+    const res = exEval(curTr, "trIn"), fb = document.getElementById("trFb");
+    if (!res.valid) { fb.className = "fb warn"; fb.textContent = "⚠ Formato no reconocido. " + res.msg; return; }
+    fb.className = "fb " + (res.ok ? "ok" : "err");
+    if (res.ok) {
+      if (!curTr.counted) { curTr.counted = true; trSolved++; trStreak++; trBest = Math.max(trBest, trStreak); }
+      fb.textContent = "✓ ¡Exacto! Pulsa «Nuevo ejercicio» para seguir sumando racha.";
+    } else {
+      if (!curTr.counted) trStreak = 0;
+      curTr.counted = true;
+      fb.textContent = "✗ Incorrecto. " + (res.msg || "Revisa tus cálculos o pulsa «Ver resolución paso a paso».");
+    }
+    saveState({ trSolved, trStreak, trBest });
+    document.getElementById("trSolved").textContent = trSolved;
+    document.getElementById("trStreak").textContent = trStreak;
+    showOn8(b => { curTr.draw(b); if (curTr.reveal) curTr.reveal(b); if (curTr.plot) curTr.plot(b, res.vals); });
+  });
+  genTrainer();
+
+  /* ---------- Ficha aleatoria imprimible: 6 ejercicios + soluciones paso a paso en página aparte ---------- */
+  document.getElementById("sheetPdfBtn").addEventListener("click", () => {
+    const exs = shuffle(CAT_KEYS).slice(0, 6).map(c => buildExercise(c));
+    const sheet = document.getElementById("printSheet"), code = String(rnd(1000, 9999)), today = new Date().toLocaleDateString("es-ES");
+    sheet.innerHTML = `<h2>Ficha de práctica · Unidad 5: Geometría Analítica (1.º Bachillerato)</h2>
+      <p>Nombre: ____________________________________ &nbsp;&nbsp; Fecha: ${today} &nbsp;&nbsp; Ficha n.º ${code}</p>
+      <ol>${exs.map(e => `<li style="margin-bottom:24px;min-height:90px"><div class="cat-tag">${CATS[e.cat]}</div>${e.prompt}</li>`).join("")}</ol>
+      <div class="sheet-break"><h3>Soluciones paso a paso · Ficha n.º ${code}</h3>
+      <ol>${exs.map(e => `<li style="margin-bottom:12px"><div class="cat-tag">${CATS[e.cat]}</div>${renderSteps(e.steps)}</li>`).join("")}</ol></div>`;
+    document.body.classList.add("print-sheet-mode");
+    window.print();
+    setTimeout(() => document.body.classList.remove("print-sheet-mode"), 500);
+  });
+
+  // 3. Actividad «Encuentra el fallo»
+  const BUGS = [
+    {
+      t: "Caso 1 · Vector AB", q: "Halla el vector AB para A(2, −3) y B(5, 1).",
+      lines: ["1. Identificamos A(2, −3) como origen y B(5, 1) como extremo.", "2. Aplicamos AB = A − B = (2 − 5, −3 − 1).", "3. Resultado: AB = (−3, −4)."],
+      bad: 1, exp: "El error está en el paso 2: el vector AB es siempre extremo menos origen (B − A = (3, 4))."
+    },
+    {
+      t: "Caso 2 · Vector director de la general", q: "Halla el vector director de r: 3x − 2y + 5 = 0.",
+      lines: ["1. Leemos los coeficientes a = 3, b = −2.", "2. El vector director es d = (a, b) = (3, −2).", "3. Por tanto, la recta tiene dirección (3, −2)."],
+      bad: 1, exp: "El error está en el paso 2: (a, b) = (3, −2) es el vector NORMAL; el director es d = (−b, a) = (2, 3)."
+    },
+    {
+      t: "Caso 3 · Distancia entre paralelas", q: "Distancia entre r: 2x − y + 1 = 0 y s: 4x − 2y + 6 = 0.",
+      lines: ["1. Comprobamos que son paralelas porque 2/4 = −1/(−2) ≠ 1/6.", "2. Aplicamos d(r, s) = |6 − 1| / √(2² + (−1)²) = 5/√5.", "3. Racionalizamos: d(r, s) = √5 u."],
+      bad: 1, exp: "El error está en el paso 2: antes de restar c′ − c hay que igualar a y b (dividir s entre 2: 2x − y + 3 = 0 ⇒ d = |3−1|/√5 = 2/√5)."
+    },
+    {
+      t: "Caso 4 · Ángulo obtuso en un triángulo", q: "Calcula el ángulo C del triángulo con CA = (−2, −1) y CB = (−1, 3).",
+      lines: ["1. Producto escalar: CA·CB = (−2)(−1) + (−1)(3) = 2 − 3 = −1.", "2. Aplicamos cos C = |−1| / (√5 · √10) = 1 / √50.", "3. Obtenemos C ≈ 81,87°."],
+      bad: 1, exp: "El error está en el paso 2: en ángulos interiores de un triángulo NO se pone valor absoluto; cos C = −1/√50 < 0 ⇒ C ≈ 98,13° (obtuso)."
+    }
+  ];
+  document.getElementById("bugGrid").innerHTML = BUGS.map((bg, i) => `<div class="q-card">
+    <h3>${bg.t}</h3><div style="font-size:.86rem;color:var(--muted)">${bg.q}</div>
+    <div>${bg.lines.map((ln, j) => `<button type="button" class="bug-line" data-bi="${i}" data-bj="${j}">${ln}</button>`).join("")}</div>
+    <div class="fb" id="bfb${i}"></div>
+  </div>`).join("");
+  document.getElementById("bugGrid").addEventListener("click", e => {
+    const btn = e.target.closest(".bug-line");
+    if (!btn) return;
+    const i = Number(btn.dataset.bi), j = Number(btn.dataset.bj), bg = BUGS[i];
+    const fb = document.getElementById("bfb" + i);
+    if (j === bg.bad) {
+      btn.classList.add("hit-ok");
+      fb.className = "fb ok"; fb.textContent = "✓ ¡Detectado! " + bg.exp;
+    } else {
+      btn.classList.add("hit-err");
+      fb.className = "fb err"; fb.textContent = "✗ Ese paso es correcto. Busca el fallo en otra línea.";
+    }
+  });
+
+  /* ---------- 4. Simulacro de examen: 5 ejercicios de categorías distintas, cronómetro y nota sobre 10 ---------- */
+  let simExs = [], simInt = null, simSec = 0, simBest = loadState().simBest;
+  if (typeof simBest === "number") document.getElementById("simTimer").title = `Mejor nota guardada: ${fmt(simBest, 1)} / 10`;
+  document.getElementById("simStartBtn").addEventListener("click", () => {
+    clearInterval(simInt); simSec = 0;
+    document.getElementById("simTimer").textContent = "⏱️ 00:00";
+    simExs = shuffle(CAT_KEYS).slice(0, 5).map(c => buildExercise(c));
+    document.getElementById("simArea").innerHTML = simExs.map((ex, i) => `<div class="p-row" style="margin-bottom:10px">
+      <div><strong>Ejercicio ${i + 1} (2 pts)</strong> · <span class="cat-tag">${CATS[ex.cat]}</span><br>${ex.prompt}</div>
+      <div class="q-in" style="margin-top:6px">${exInputs(ex, "sim_" + i + "_")}</div>
+      <div class="fb" id="sfb${i}" style="margin-top:6px"></div>
+    </div>`).join("") + `<button type="button" class="btn btn-pri" id="simEvalBtn">Finalizar y corregir examen</button><div class="st-sol" id="simRes" style="display:none;margin-top:10px"></div>`;
+
+    simInt = setInterval(() => {
+      simSec++;
+      const mm = String(Math.floor(simSec / 60)).padStart(2, "0"), ss = String(simSec % 60).padStart(2, "0");
+      document.getElementById("simTimer").textContent = `⏱️ ${mm}:${ss}`;
+    }, 1000);
+
+    document.getElementById("simEvalBtn").addEventListener("click", () => {
+      clearInterval(simInt);
+      let hits = 0;
+      simExs.forEach((ex, i) => {
+        const res = exEval(ex, "sim_" + i + "_"), fb = document.getElementById("sfb" + i);
+        if (res.valid && res.ok) hits++;
+        fb.className = "fb " + (res.valid && res.ok ? "ok" : "err");
+        fb.innerHTML = res.valid && res.ok ? "✓ Correcto (+2 pts)"
+          : `✗ ${res.valid ? "Incorrecto. " + (res.msg || "") : "Sin responder o formato no válido. " + res.msg}${renderSteps(ex.steps)}`;
+      });
+      const nota = hits * 2, res = document.getElementById("simRes");
+      if (simBest === undefined || nota > simBest) { simBest = nota; saveState({ simBest }); }
+      res.style.display = "block";
+      res.innerHTML = `Nota final del simulacro: <strong>${nota} / 10</strong> (${hits} de 5 aciertos en ${document.getElementById("simTimer").textContent.replace("⏱️ ", "")}). Mejor nota guardada: ${simBest} / 10.`;
+    });
+  });
+
+  /* =====================================================================
+     FASE 7: PERSISTENCIA DE LABORATORIOS Y MODOS · ANIMACIÓN DE LA CABECERA
+     ===================================================================== */
+  const labSnapshot = () => {
+    const o = {};
+    Object.keys(labs).forEach(k => {
+      const st = labs[k].st; if (!st) return;
+      const s = {};
+      Object.entries(st).forEach(([kk, v]) => {
+        if (v && typeof v === "object" && "x" in v && "y" in v) s[kk] = { x: v.x, y: v.y };
+        else if (typeof v === "number") s[kk] = v;
+      });
+      o[k] = s;
+    });
+    return o;
+  };
+  const saveLabs = () => saveState({ labPts: labSnapshot() });
+  const savedLabs = loadState().labPts || {};
+  Object.keys(labs).forEach(k => {
+    const l = labs[k];
+    if (!l.st) return;
+    const sv = savedLabs[k];
+    if (sv) Object.entries(sv).forEach(([kk, v]) => {
+      const cur = l.st[kk];
+      if (cur && typeof cur === "object" && "x" in cur && v && typeof v === "object" && isFinite(v.x) && isFinite(v.y)) { cur.x = v.x; cur.y = v.y; }
+      else if (typeof cur === "number" && typeof v === "number" && isFinite(v)) l.st[kk] = v;
+    });
+    l.board.onDragEnd = saveLabs;
+    try { if (l.draw) l.draw(); } catch (e) {}
+  });
+  document.addEventListener("input", e => { if (e.target.closest && e.target.closest(".lab")) setTimeout(saveLabs, 0); });
+
+  // Modos de estudio y de vista
+  const stS = loadState();
+  if (stS.viewMode === "all" || stS.viewMode === "single") viewMode = stS.viewMode;
+  if (ORDER.includes(stS.curBlock)) curBlock = stS.curBlock;
+  applyNav(false);
+  if (stS.autoStudy) document.getElementById("studyBtn").click();
+  if (stS.boardMode) document.body.classList.add("board-mode");
+  document.addEventListener("click", () => setTimeout(() => saveState({ curBlock, viewMode, autoStudy, boardMode: document.body.classList.contains("board-mode") }), 0));
+  document.getElementById("resetProgBtn").addEventListener("click", () => {
+    if (!window.confirm("¿Borrar todo el progreso guardado (bloques repasados, aciertos y racha)?")) return;
+    try { localStorage.removeItem(LS_KEY); } catch (e) {}
+    window.location.reload();
+  });
+
+  // Animación ilustrativa: un punto P recorre una circunferencia; se muestran su vector de posición,
+  // sus proyecciones sobre los ejes y la distancia perpendicular a la recta r (el pie de la perpendicular).
+  (function heroAnim() {
+    const g = id => document.getElementById(id);
+    const L1 = { x: 14, y: 150 }, L2 = { x: 190, y: 44 }, ux = L2.x - L1.x, uy = L2.y - L1.y, ul = Math.hypot(ux, uy);
+    const dx = ux / ul, dy = uy / ul, C = { x: 100, y: 100 }, Rr = 58;
+    const set = (id, o) => { const el = g(id); if (el) Object.entries(o).forEach(([k, v]) => el.setAttribute(k, typeof v === "number" ? v.toFixed(1) : v)); };
+    function frame(t) {
+      const P = { x: C.x + Rr * Math.cos(t), y: C.y - Rr * Math.sin(t) };
+      const proj = (P.x - L1.x) * dx + (P.y - L1.y) * dy, F = { x: L1.x + proj * dx, y: L1.y + proj * dy };
+      set("ha-vec", { x1: C.x, y1: C.y, x2: P.x, y2: P.y });
+      set("ha-px", { x1: P.x, y1: P.y, x2: P.x, y2: C.y });
+      set("ha-py", { x1: P.x, y1: P.y, x2: C.x, y2: P.y });
+      set("ha-d", { x1: P.x, y1: P.y, x2: F.x, y2: F.y });
+      set("ha-P", { cx: P.x, cy: P.y }); set("ha-F", { cx: F.x, cy: F.y });
+      set("ha-lP", { x: P.x + 6, y: P.y - 6 });
+      set("ha-lD", { x: (P.x + F.x) / 2 + 5, y: (P.y + F.y) / 2 });
+    }
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) { frame(0.9); return; }
+    let t0 = null;
+    const loop = ts => { if (t0 === null) t0 = ts; frame(0.9 + (ts - t0) / 1000 * 0.55); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  })();
+})();
+</script>
+</body>
+</html>
